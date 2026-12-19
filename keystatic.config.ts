@@ -428,7 +428,7 @@ export default config({
             titre: txt('Titre de la section'),
             items: fields.array(
               fields.object({
-                piece: txt('Nom de la pièce (exactement comme dans Studio cadeaux › Pièces)'),
+                piece: txt('Nom de la pièce (exactement comme dans Cadeau d’entreprise › Pièces)'),
                 pourquoi: txt('Pourquoi cette pièce pour cette occasion'),
               }),
               { label: 'Pièces suggérées', itemLabel: (p) => p.fields.piece.value || 'Pièce' }
@@ -442,7 +442,7 @@ export default config({
             cuir: txt('Cuir (nom exact)'),
             marquage: txt('Marquage (nom exact)'),
             quantite: fields.integer({ label: 'Quantité', defaultValue: 50 }),
-            occasion: txt('Occasion (exactement comme dans Studio cadeaux › Occasions proposées)'),
+            occasion: txt('Occasion (exactement comme dans Cadeau d’entreprise › Occasions proposées)'),
             bouton: txt('Bouton vers le studio prérempli'),
           },
           { label: 'Composition préremplie dans le studio' }
@@ -513,7 +513,7 @@ export default config({
             atelier: txt('Menu : L’atelier'),
             contact: txt('Menu : Contact'),
             entreprisesHub: txt('Sous-menu : Vue d’ensemble (page Entreprises)'),
-            studio: txt('Sous-menu : Studio cadeaux (configurateur)'),
+            studio: txt('Sous-menu : Cadeau d’entreprise (configurateur)'),
             toutesCreations: txt('Sous-menu : Toutes les créations'),
             surMesure: txt('Menu : Sur-mesure'),
             entretien: txt('Menu : Entretien'),
@@ -1038,7 +1038,7 @@ export default config({
 
     // -----------------------------------------------------------------------
     studio: singleton({
-      label: 'Studio cadeaux (configurateur entreprises)',
+      label: 'Cadeau d’entreprise (configurateur entreprises)',
       path: 'content/studio',
       format: { data: 'yaml' },
       schema: {
@@ -1228,7 +1228,7 @@ export default config({
             nom: txt('Nom (ex. Cadeaux de fin d’année)'),
             dateLimite: fields.date({ label: 'Date limite de commande' }),
             remise: txt('Livraison promise (ex. livrés avant le 15 décembre)'),
-            lien: txt('Lien du bouton (vide = le studio cadeaux)'),
+            lien: txt('Lien du bouton (vide = la page Cadeau d’entreprise)'),
           }),
           { label: 'Échéances', itemLabel: (p) => `${p.fields.nom.value || 'Échéance'} · ${p.fields.dateLimite.value ?? ''}` }
         ),

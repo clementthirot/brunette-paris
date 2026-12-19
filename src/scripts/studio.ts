@@ -2,7 +2,7 @@ import { gsap, reducedMotion } from './motion';
 import type { Look } from './studio3d';
 
 /**
- * Studio cadeaux : logique du configurateur.
+ * Cadeau d’entreprise : logique du configurateur.
  *  - met à jour l'aperçu 3D (pièce, cuir, fil, logo marqué dans le cuir) et l'estimation à chaque choix ;
  *  - garde la composition dans l'adresse de la page (lien partageable, sans le logo) ;
  *  - envoie le brief au service de formulaire (Réglages globaux › Adresse d'envoi du formulaire)
@@ -410,7 +410,7 @@ export function initStudio() {
   function mailto() {
     if (!data.email) return false;
     const s = state();
-    const subject = `Studio cadeaux : ${s.qty} × ${s.piece.nom}`;
+    const subject = `Cadeau d’entreprise : ${s.qty} × ${s.piece.nom}`;
     location.href = `mailto:${data.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(briefText())}`;
     return true;
   }
@@ -431,9 +431,9 @@ export function initStudio() {
       fd.set('cuir', s.cuir.nom);
       fd.set('fil', s.fil?.nom ?? '');
       fd.set('marquage', s.marquage?.nom ?? '');
-      fd.set('source', 'Studio cadeaux');
+      fd.set('source', 'Cadeau d’entreprise');
       fd.set('brief', briefText());
-      fd.set('_subject', `Studio cadeaux : ${s.qty} × ${s.piece.nom} (${fd.get('societe')})`);
+      fd.set('_subject', `Cadeau d’entreprise : ${s.qty} × ${s.piece.nom} (${fd.get('societe')})`);
       const res = await fetch(data.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(String(res.status));
       form.classList.add('is-sent');

@@ -1,5 +1,5 @@
 /**
- * Silhouettes de l'aperçu du Studio cadeaux (viewBox 400 × 400).
+ * Silhouettes de l'aperçu du Cadeau d’entreprise (viewBox 400 × 400).
  *  - body   : contour de la pièce (rempli avec la couleur du cuir) ;
  *  - under  : détails dessinés sous la pièce (disque du vinyle…) ;
  *  - extra  : détails dessinés par-dessus (anneau, fermeture…) ;
