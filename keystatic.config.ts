@@ -140,11 +140,11 @@ export default config({
   ui: {
     brand: { name: 'Brunette Paris' },
     navigation: {
-      'Pages principales': ['home', 'entreprisesPage', 'realisationsPage', 'creationsPage', 'surMesure', 'atelier', 'collaborationsPage', 'contact'],
-      'Entreprises : outils': ['studio', 'echantillons', 'occasions', 'calendrier'],
-      'Pages ressources': ['entretien', 'faq', 'journalPage'],
+      'Pages générales': ['home', 'atelier', 'collaborationsPage', 'faq', 'contact'],
+      'Professionnels': ['entreprisesPage', 'offres', 'studio', 'occasions', 'calendrier', 'references'],
+      'Particuliers': ['creationsPage', 'pieces', 'surMesure', 'entretien'],
       'Pages légales': ['legal', 'confidentialite', 'cgv'],
-      'Contenus': ['pieces', 'offres', 'realisations', 'collaborations', 'articles', 'references'],
+      'Contenus': ['collaborations'],
       'Réglages': ['settings'],
     },
   },
@@ -303,59 +303,6 @@ export default config({
     }),
 
     // -----------------------------------------------------------------------
-    realisations: collection({
-      label: 'Réalisations (études de cas pro)',
-      slugField: 'title',
-      path: 'content/realisations/*',
-      format: { data: 'yaml' },
-      columns: ['title', 'client', 'date'],
-      schema: {
-        title: fields.slug({
-          name: { label: 'Titre de la réalisation' },
-          slug: { label: 'Adresse de la page', description: 'Page publiée sous /entreprises/realisations/<slug>' },
-        }),
-        date: fields.date({ label: 'Date du projet', defaultValue: { kind: 'today' } }),
-        published: fields.checkbox({
-          label: 'Publiée',
-          description: 'Décocher pour garder la réalisation en brouillon (elle n’apparaît nulle part sur le site).',
-          defaultValue: false,
-        }),
-        featured: fields.checkbox({ label: 'Mise en avant sur la page Entreprises', defaultValue: false }),
-        client: txt('Client (ou description anonyme, ex. « Une maison de champagne »)'),
-        clientAuthorized: fields.checkbox({
-          label: 'Le client a autorisé l’affichage de son nom',
-          description: 'Sinon, seule la description anonyme est affichée.',
-          defaultValue: false,
-        }),
-        offre: fields.relationship({ label: 'Offre concernée', collection: 'offres' }),
-        secteur: txt('Secteur (ex. Hôtellerie, Golf, Musique)'),
-        chiffres: fields.array(
-          fields.object({ value: txt('Valeur (ex. « 120 »)'), label: txt('Libellé (ex. « pièces numérotées »)') }),
-          { label: 'Chiffres clés (2 à 4)', itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}`.trim() || 'Chiffre' }
-        ),
-        resume: para('Résumé (carte et meta description)'),
-        cover: photo('Photo de couverture', 'realisations', 'Pièce livrée en situation chez le client'),
-        contexte: para('Le contexte / la demande'),
-        reponse: para('Notre réponse (matières, finitions, choix)'),
-        resultat: para('Le résultat'),
-        photos: fields.array(photo('Photo', 'realisations'), {
-          label: 'Photos du projet',
-          itemLabel: (p) => p.fields.alt.value || p.fields.placeholder.value || 'Photo',
-        }),
-        temoignage: fields.object(
-          { quote: para('Citation'), author: txt('Nom'), role: txt('Fonction et société') },
-          { label: 'Témoignage client (optionnel)' }
-        ),
-        model3d: fields.file({
-          label: 'Modèle 3D (fichier .glb, optionnel)',
-          directory: 'public/models/realisations',
-          publicPath: '/models/realisations/',
-          validation: { isRequired: false },
-        }),
-      },
-    }),
-
-    // -----------------------------------------------------------------------
     collaborations: collection({
       label: 'Collaborations (avec d’autres artisans)',
       slugField: 'title',
@@ -441,53 +388,6 @@ export default config({
           validation: { isRequired: false },
         }),
         cta: pageCta(),
-      },
-    }),
-
-    // -----------------------------------------------------------------------
-    articles: collection({
-      label: 'Journal (articles, coulisses, presse)',
-      slugField: 'title',
-      path: 'content/articles/*',
-      format: { data: 'yaml' },
-      columns: ['title', 'category', 'date'],
-      schema: {
-        title: fields.slug({
-          name: { label: 'Titre de l’article' },
-          slug: { label: 'Adresse de la page', description: 'Page publiée sous /journal/<slug>' },
-        }),
-        date: fields.date({ label: 'Date de publication', defaultValue: { kind: 'today' } }),
-        published: fields.checkbox({ label: 'Publié', description: 'Décocher pour garder l’article en brouillon.', defaultValue: false }),
-        category: fields.select({
-          label: 'Rubrique',
-          options: [
-            { label: 'À l’atelier', value: 'atelier' },
-            { label: 'Matières et savoir-faire', value: 'savoir-faire' },
-            { label: 'Conseils', value: 'conseils' },
-            { label: 'Presse et événements', value: 'presse' },
-          ],
-          defaultValue: 'atelier',
-        }),
-        seo: seo(),
-        excerpt: para('Chapeau (affiché sur la carte et en tête d’article)'),
-        cover: photo('Photo de couverture', 'journal', 'Photo de couverture (paysage)'),
-        externalUrl: fields.url({
-          label: 'Lien externe (optionnel)',
-          description: 'Pour une parution presse : la carte mène directement vers l’article du média.',
-        }),
-        sections: fields.array(
-          fields.object({
-            heading: txt('Intertitre (optionnel)'),
-            text: para('Texte (une ligne vide = nouveau paragraphe)'),
-            photo: photo('Photo (optionnelle)', 'journal', ''),
-            quote: para('Citation mise en exergue (optionnelle)'),
-          }),
-          { label: 'Contenu (sections)', itemLabel: (p) => p.fields.heading.value || p.fields.text.value.slice(0, 40) || 'Section' }
-        ),
-        pieces: fields.array(fields.relationship({ label: 'Pièce', collection: 'pieces' }), {
-          label: 'Pièces liées (affichées en bas de l’article)',
-          itemLabel: (p) => p.value ?? 'Pièce',
-        }),
       },
     }),
 
@@ -607,18 +507,16 @@ export default config({
         ),
         nav: fields.object(
           {
-            entreprises: txt('Menu : Entreprises'),
-            creations: txt('Menu : Créations'),
+            entreprises: txt('Menu : Professionnels'),
+            particuliers: txt('Menu : Particuliers'),
+            creations: txt('Lien : Créations'),
             atelier: txt('Menu : L’atelier'),
             contact: txt('Menu : Contact'),
             entreprisesHub: txt('Sous-menu : Vue d’ensemble (page Entreprises)'),
-            realisations: txt('Menu : Réalisations'),
             studio: txt('Sous-menu : Studio cadeaux (configurateur)'),
-            echantillons: txt('Sous-menu : Kit d’échantillons'),
             toutesCreations: txt('Sous-menu : Toutes les créations'),
             surMesure: txt('Menu : Sur-mesure'),
             entretien: txt('Menu : Entretien'),
-            journal: txt('Menu : Journal'),
             collaborations: txt('Menu : Collaborations'),
             faq: txt('Menu : FAQ'),
             devis: txt('Bouton : Demander un devis'),
@@ -978,10 +876,6 @@ export default config({
           },
           { label: 'Méthode de travail' }
         ),
-        realisations: fields.object(
-          { title: txt('Titre'), link: txt('Lien « Toutes les réalisations »') },
-          { label: 'Réalisations mises en avant (cocher « Mise en avant » sur la réalisation)' }
-        ),
         faq: fields.object({ title: txt('Titre de section'), items: faqItems() }, { label: 'Questions fréquentes pro' }),
         cta: pageCta(),
       },
@@ -1014,30 +908,6 @@ export default config({
           { label: 'Libellés' }
         ),
         cta: pageCta(),
-      },
-    }),
-
-    realisationsPage: singleton({
-      label: 'Liste des réalisations',
-      path: 'content/realisations-page',
-      format: { data: 'yaml' },
-      schema: {
-        seo: seo(),
-        h1: txt('Titre H1'),
-        phrase: para('Phrase d’introduction'),
-        vide: para('Texte affiché tant qu’aucune réalisation n’est publiée'),
-        labels: fields.object(
-          {
-            contexte: txt('Intertitre : Le contexte'),
-            reponse: txt('Intertitre : Notre réponse'),
-            resultat: txt('Intertitre : Le résultat'),
-            offre: txt('Libellé : Offre'),
-            secteur: txt('Libellé : Secteur'),
-            autres: txt('Titre : Autres réalisations'),
-            voir: txt('Lien : Voir la réalisation'),
-          },
-          { label: 'Libellés des fiches' }
-        ),
       },
     }),
 
@@ -1147,33 +1017,6 @@ export default config({
           { text: txt('Texte'), button: txt('Bouton') },
           { label: 'Encart « Vous ne trouvez pas votre réponse ? »' }
         ),
-      },
-    }),
-
-    // -----------------------------------------------------------------------
-    journalPage: singleton({
-      label: 'Journal (page liste)',
-      path: 'content/journal',
-      format: { data: 'yaml' },
-      schema: {
-        seo: seo(),
-        h1: txt('Titre H1'),
-        phrase: para('Phrase d’introduction'),
-        tous: txt('Filtre : Toutes les rubriques'),
-        categories: fields.object(
-          {
-            atelier: txt('À l’atelier'),
-            'savoir-faire': txt('Matières et savoir-faire'),
-            conseils: txt('Conseils'),
-            presse: txt('Presse et événements'),
-          },
-          { label: 'Libellés des rubriques' }
-        ),
-        vide: para('Texte affiché tant qu’aucun article n’est publié'),
-        lire: txt('Lien : Lire l’article'),
-        externe: txt('Lien : Lire sur le site du média'),
-        piecesTitle: txt('Titre : Pièces citées'),
-        autres: txt('Titre : À lire aussi'),
       },
     }),
 
@@ -1358,8 +1201,6 @@ export default config({
         liens: fields.object(
           {
             occasionsTitre: txt('Titre de la section « par occasion »'),
-            realisations: txt('Lien vers les réalisations (texte)'),
-            realisationsUrl: txt('Lien vers les réalisations (adresse)', '/entreprises/realisations'),
           },
           { label: 'Liens complémentaires' }
         ),
@@ -1389,60 +1230,6 @@ export default config({
             lien: txt('Lien du bouton (vide = le studio cadeaux)'),
           }),
           { label: 'Échéances', itemLabel: (p) => `${p.fields.nom.value || 'Échéance'} · ${p.fields.dateLimite.value ?? ''}` }
-        ),
-      },
-    }),
-
-    // -----------------------------------------------------------------------
-    echantillons: singleton({
-      label: 'Kit d’échantillons',
-      path: 'content/echantillons',
-      format: { data: 'yaml' },
-      schema: {
-        seo: seo(),
-        hero: fields.object(
-          { eyebrow: txt('Surtitre'), h1: txt('Titre H1'), accroche: para('Accroche') },
-          { label: 'Haut de page' }
-        ),
-        contenu: fields.object(
-          {
-            titre: txt('Titre « ce que contient le kit »'),
-            items: fields.array(
-              fields.object({ titre: txt('Titre'), texte: txt('Texte') }),
-              { label: 'Contenu du kit', itemLabel: (p) => p.fields.titre.value || 'Élément' }
-            ),
-            photo: photo('Photo du kit', 'echantillons', 'Kit d’échantillons ouvert : nuancier de cuirs et plaque marquée'),
-            condition: para('Conditions (gratuité, délai d’envoi…)'),
-          },
-          { label: 'Le kit' }
-        ),
-        formulaire: fields.object(
-          {
-            titre: txt('Titre du formulaire'),
-            cuirs: txt('Libellé choix des cuirs'),
-            cuirsAide: txt('Aide choix des cuirs ({max} est remplacé)'),
-            maxCuirs: fields.integer({ label: 'Nombre maximum de cuirs', defaultValue: 4 }),
-            plaque: txt('Case « plaque marquée à notre logo »'),
-            plaqueAide: txt('Aide plaque'),
-            nom: txt('Nom'),
-            societe: txt('Société'),
-            fonction: txt('Fonction'),
-            email: txt('Email professionnel'),
-            telephone: txt('Téléphone'),
-            adresse: txt('Adresse de livraison'),
-            projet: txt('Projet en quelques mots'),
-            requis: txt('Mention champ obligatoire'),
-            envoyer: txt('Bouton d’envoi'),
-            envoi: txt('Texte pendant l’envoi'),
-          },
-          { label: 'Formulaire' }
-        ),
-        confirmation: para('Message de confirmation'),
-        messagerie: para('Message quand la demande part par la messagerie'),
-        erreur: para('Message d’erreur'),
-        teaser: fields.object(
-          { titre: txt('Titre'), texte: para('Texte'), bouton: txt('Bouton') },
-          { label: 'Encart d’invitation (studio et pages occasion)' }
         ),
       },
     }),

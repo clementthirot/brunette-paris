@@ -5,16 +5,19 @@ Keystatic › Réglages globaux › Navigation / Pied de page.
 
 ## Plan du site
 
+Depuis décembre 2026, le site est segmenté par public : **Professionnels** et **Particuliers**.
+Les pages Journal, Réalisations et Kit d'échantillons ont été retirées.
+
 ```
 /                                   Accueil (double entrée pro / particuliers)
 │
-├── ENTREPRISES ▾
-│   ├── /entreprises                    NOUVEAU · page d'accueil pro (arguments, offres, méthode, réalisations, FAQ pro)
+├── PROFESSIONNELS ▾
+│   ├── /entreprises                    Page d'accueil pro (arguments, offres, méthode, FAQ pro)
 │   ├── /entreprises/<offre>            Offres (Événements, Sur-mesure marques, Hôtellerie-golf)
-│   ├── /entreprises/realisations       NOUVEAU · études de cas (collection « Réalisations »)
-│   └── /entreprises/realisations/<cas> NOUVEAU · fiche étude de cas (chiffres, demande/réponse/résultat, témoignage, 3D optionnelle)
+│   ├── /entreprises/studio-cadeaux     Configurateur de cadeaux d'entreprise
+│   └── /entreprises/cadeaux/<occasion> Idées par occasion (hors menu, liées depuis le studio)
 │
-├── CRÉATIONS ▾ (parcours particulier)
+├── PARTICULIERS ▾
 │   ├── /creations                      Galerie filtrable
 │   ├── /creations/<pièce>              Fiche pièce (lien ajouté vers /entretien)
 │   ├── /sur-mesure                     NOUVEAU · commande sur mesure particulier (projets, étapes, repères prix/délais, FAQ)
@@ -24,8 +27,6 @@ Keystatic › Réglages globaux › Navigation / Pied de page.
 │   ├── /atelier                        Histoire, matières, finitions, galerie
 │   ├── /collaborations                 NOUVEAU · collaborations avec d’autres artisans (Keystatic › Collaborations)
 │   ├── /collaborations/<slug>          NOUVEAU · fiche collaboration (deux savoir-faire, chapitres, pièces, galerie). 1re : Metal Nature
-│   ├── /journal                        NOUVEAU · coulisses, savoir-faire, conseils, presse (filtres par rubrique)
-│   ├── /journal/<article>              NOUVEAU · article (sections, pièces liées). Une parution presse peut pointer vers le média.
 │   └── /faq                            NOUVEAU · FAQ générale par thèmes, sommaire d'ancres
 │
 ├── /contact                            Formulaire. Préremplissage : ?profil=entreprise|particulier, ?piece=…, ?objet=reparation
@@ -38,22 +39,19 @@ Keystatic › Réglages globaux › Navigation / Pied de page.
 
 ## Parcours
 
-- **Acheteur pro** : Accueil › Entreprises › offre › réalisation (preuve) › devis (`/contact?profil=entreprise`).
-- **Particulier** : Accueil › Créations › fiche pièce › « Demander cette pièce » ; ou Créations › Sur-mesure › devis (`?profil=particulier`).
+- **Acheteur pro** : Accueil › Professionnels › offre ou studio cadeaux › devis (`/contact?profil=entreprise`).
+- **Particulier** : Accueil › Particuliers › Créations › fiche pièce › « Demander cette pièce » ; ou Créations › Sur-mesure › devis (`?profil=particulier`).
 - **Après achat** : fiche pièce › Entretien › réparation.
-- **Référencement** : Journal et FAQ captent les recherches longues (« entretenir sac cuir », « sac cuir sur mesure Paris »…).
+- **Référencement** : la FAQ et la page Entretien captent les recherches longues (« entretenir sac cuir », « sac cuir sur mesure Paris »…).
 
 ## Données structurées ajoutées
 
 `FAQPage` (Entreprises, Sur-mesure, Entretien, FAQ), `BreadcrumbList` (toutes les nouvelles pages),
-`Service` (Sur-mesure), `Article` (journal). Le `LocalBusiness` global reste dans `Base.astro`.
+`Service` (Sur-mesure). Le `LocalBusiness` global reste dans `Base.astro`.
 
 ## Contenus à fournir par la cliente
 
 Tout est éditable dans Keystatic ; chaque photo manquante affiche un cadre décrivant la photo attendue.
 Rechercher `TODO` dans `content/` pour la liste des textes à valider (FAQ, délais, prix, CGV, confidentialité).
 
-- Réalisations et articles : un **exemple non publié** sert de gabarit (`content/realisations/exemple-*.yaml`,
-  `content/articles/exemple-*.yaml`). Cocher « Publiée » pour l'afficher. Tant que rien n'est publié,
-  les pages liste affichent un texte d'attente et la section « Réalisations » de /entreprises est masquée.
 - Lettre d'information : renseigner le lien dans Réglages › Pied de page › Lettre d'information pour afficher le bloc.

@@ -18,7 +18,7 @@ Repères dans le code :
 - [ ] **Confidentialité** : responsable du traitement, outils utilisés (formulaire, mesure d'audience, lettre d'information), durée de conservation, cookies (Keystatic › Confidentialité).
 - [ ] **CGV** : à faire rédiger ou valider par un professionnel avant toute vente en ligne Stripe : prix TTC/HT, acompte, paiement, livraison, rétractation (exclusion des pièces personnalisées), garanties, médiateur (Keystatic › Conditions générales de vente).
 - [ ] **Coordonnées** : email définitif (`contact@brunette-paris.fr` à confirmer), téléphone, adresse de l'atelier, ville affichée (le site dit « Paris », la fiche entreprise dit « Île-de-France » : trancher) (Keystatic › Réglages globaux).
-- [ ] **Formulaire** : créer le compte Formspree (ou équivalent) et coller l'adresse dans Réglages globaux › `formEndpoint`. Sans elle, le contact, le studio cadeaux et le kit d'échantillons ouvrent la messagerie avec la demande rédigée (ça marche, mais c'est moins pro).
+- [ ] **Formulaire** : créer le compte Formspree (ou équivalent) et coller l'adresse dans Réglages globaux › `formEndpoint`. Sans elle, le contact, le studio cadeauxs ouvrent la messagerie avec la demande rédigée (ça marche, mais c'est moins pro).
 - [ ] **Domaine** : nom définitif, avec ou sans `www`, redirection 301 dans Vercel. D'ici là, garder `SEO_INDEX=false` dans Vercel.
 - [ ] **CITES** : certificats des peaux de python et de crocodile (pièces Riviera, Ondine, Saint-Germain, textes de l'atelier). Sans certificat, retirer ces pièces ou ces mentions.
 - [ ] **Calendrier des commandes** : la première échéance affichée est « Cadeaux de fin d'année : commandez avant le **28 novembre 2026**, livrés avant le 15 décembre ». Valider qu'Armonie peut tenir ces dates, sinon les décaler ou décocher l'affichage (Keystatic › Calendrier des commandes).
@@ -42,7 +42,7 @@ Repères dans le code :
 - [ ] Prix, minimums et délais ci-dessus (ou décocher « Afficher une estimation chiffrée » pour masquer tous les prix).
 - [ ] Remises par palier : −8 % dès 50, −15 % dès 100, −22 % dès 250 pièces.
 - [ ] Marquages : à sec (90 € de frais fixes), dorure or ou argent (+4 €/pièce, 90 € fixes), rivet gravé (+6 €/pièce, 60 € fixes). Proposez-vous bien les quatre ?
-- [ ] Nuancier de cuirs (Naturel, Cognac, Ébène, Bleu reine, Céladon, Bordeaux) et de fils : remplacer par ce qui est réellement en stock. Ce nuancier alimente aussi le kit d'échantillons.
+- [ ] Nuancier de cuirs (Naturel, Cognac, Ébène, Bleu reine, Céladon, Bordeaux) et de fils : remplacer par ce qui est réellement en stock.
 
 ### Une seule réponse sur les quantités minimum et les délais
 
@@ -56,7 +56,6 @@ La quantité minimum (MOQ) et les délais apparaissent à **quatre endroits** qu
 - [ ] **Fer à marquer au logo** : délai de fabrication et coût (cité dans 2 offres).
 - [ ] **Événements** : taille de groupe idéale et capacité, durées par format, surface et mobilier du stand.
 - [ ] **Hôtellerie** : fiche d'entretien remise, offre de réassort.
-- [ ] **Kit d'échantillons** : gratuit ? zone d'envoi ? délai (le texte dit « sous une semaine en France métropolitaine, ou en main propre à Paris ») ?
 - [ ] **Sur-mesure particulier** : délai type (ex. 4 à 8 semaines), prix d'entrée (ex. dès 150 €), acompte (ex. 30 %), nombre d'allers-retours, nuancier de fils, envoi, bon cadeau.
 - [ ] **Créations** : prix affichés (Héritage 180 €, Pivoine 45 €, Birdie 120 €, Camille 690 €) et disponibilités ; pas de prix pour le portefeuille Saint-Germain.
 - [ ] **FAQ générale** : origine des peaux et tanneries, moyens de paiement, zones et délais de livraison, retours.
@@ -69,10 +68,9 @@ La quantité minimum (MOQ) et les délais apparaissent à **quatre endroits** qu
 Chaque emplacement affiche aujourd'hui un « échantillon de cuir » avec la légende de la photo attendue : on peut donc montrer le site à Armonie page par page et cocher en direct. Formats : 4:5 vertical sauf mention, 2400 px de large au moins pour les pleins cadres, JPG ou WebP. Pensez au texte alternatif (déjà prérempli, à ajuster).
 
 **Priorité 1 (ce que tout le monde voit)** : la vidéo ou photo du hero d'accueil, le portrait d'Armonie, les 9 pièces (2 photos chacune), les 3 heros d'offres, le hero `/entreprises`.
-**Priorité 2** : galeries des offres, matières et savoir-faire, pages occasion, kit d'échantillons.
+**Priorité 2** : galeries des offres, matières et savoir-faire, pages occasion.
 **Priorité 3** : vignettes du studio (facultatives : à défaut, une silhouette dessinée s'affiche), entretien.
 
-À prévoir aussi pour remplir les gabarits livrés non publiés : 1 photo de couverture + 3 photos par **réalisation** (étude de cas) et 1 couverture + photos d'illustration par **article du journal**.
 
 ### Accueil (`/`)
 Keystatic › Accueil.
@@ -173,11 +171,6 @@ Keystatic › Studio cadeaux.
 - [ ] Sous-main en cuir sur un bureau
 - [ ] Couverture de vinyle en cuir, fond neutre
 
-### Kit d’échantillons (`/entreprises/echantillons`)
-Keystatic › Kit d’échantillons.
-
-- [ ] Kit d’échantillons ouvert sur un bureau, nuancier de cuirs et plaque marquée d’un logo
-
 ### Sur-mesure particuliers (`/sur-mesure`)
 Keystatic › Sur-mesure.
 
@@ -247,7 +240,6 @@ La visionneuse 3D des fiches créations affiche un objet provisoire en cuir piqu
 | Ceinture Riviera (python) | ceinture roulée | à fournir |
 | Porte-clés Pivoine | porte-clés | à fournir |
 
-Les réalisations (études de cas) acceptent aussi un modèle 3D facultatif.
 
 ## E. Textes à relire avec Armonie
 
@@ -255,7 +247,6 @@ Les réalisations (études de cas) acceptent aussi un modèle 3D facultatif.
 - [ ] **Les 15 points `[À CONFIRMER]`** listés dans `docs/copywriting-a-valider.md`.
 - [ ] **Chiffres du manifeste** sur l'accueil.
 - [ ] **Les 4 pages occasion** (fin d'année, séminaire, clients et partenaires, golf) et leurs FAQ marquées TODO.
-- [ ] **Gabarits** : une première vraie réalisation et un premier article du journal (sujets possibles : coulisses d'une commande, la couture sellier, l'entretien du cuir).
 - [ ] **Typographie des titres** : la charte ne mentionne que Josefin Sans ; le site utilise Cormorant Garamond pour les grands titres (choix à valider, alternatives prêtes dans `src/styles/tokens.css`).
 
 ## F. Comptes et accès à récupérer

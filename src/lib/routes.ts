@@ -10,15 +10,12 @@ type Settings = Awaited<ReturnType<typeof getSettings>>;
 export const ROUTES = {
   home: '/',
   entreprises: '/entreprises',
-  realisations: '/entreprises/realisations',
   studio: '/entreprises/studio-cadeaux',
-  echantillons: '/entreprises/echantillons',
   creations: '/creations',
   surMesure: '/sur-mesure',
   atelier: '/atelier',
   collaborations: '/collaborations',
   entretien: '/entretien',
-  journal: '/journal',
   faq: '/faq',
   contact: '/contact',
   contactPro: '/contact?profil=entreprise',
@@ -31,7 +28,7 @@ export const ROUTES = {
 export interface NavLink { label: string; href: string }
 export interface NavItem extends NavLink { children?: NavLink[] }
 
-/** Menu principal : Entreprises ▾ · Créations ▾ · L'atelier ▾ (atelier, collaborations, journal, FAQ) · Contact. */
+/** Menu principal, segmenté par public : Professionnels ▾ · Particuliers ▾ · L'atelier ▾ (atelier, collaborations, FAQ) · Contact. */
 export function mainNav(settings: Settings, offres: Offre[]): NavItem[] {
   const { nav } = settings;
   return [
@@ -42,12 +39,10 @@ export function mainNav(settings: Settings, offres: Offre[]): NavItem[] {
         { label: nav.entreprisesHub, href: ROUTES.entreprises },
         ...offres.map((o) => ({ label: o.title, href: offreUrl(o.slug) })),
         { label: nav.studio, href: ROUTES.studio },
-        { label: nav.realisations, href: ROUTES.realisations },
-        { label: nav.echantillons, href: ROUTES.echantillons },
       ],
     },
     {
-      label: nav.creations,
+      label: nav.particuliers,
       href: ROUTES.creations,
       children: [
         { label: nav.toutesCreations, href: ROUTES.creations },
@@ -61,7 +56,6 @@ export function mainNav(settings: Settings, offres: Offre[]): NavItem[] {
       children: [
         { label: nav.atelier, href: ROUTES.atelier },
         { label: nav.collaborations, href: ROUTES.collaborations },
-        { label: nav.journal, href: ROUTES.journal },
         { label: nav.faq, href: ROUTES.faq },
       ],
     },
@@ -79,8 +73,6 @@ export function footerNav(settings: Settings, offres: Offre[]): { title: string;
         { label: nav.entreprisesHub, href: ROUTES.entreprises },
         ...offres.map((o) => ({ label: o.title, href: offreUrl(o.slug) })),
         { label: nav.studio, href: ROUTES.studio },
-        { label: nav.realisations, href: ROUTES.realisations },
-        { label: nav.echantillons, href: ROUTES.echantillons },
       ],
     },
     {
@@ -96,7 +88,6 @@ export function footerNav(settings: Settings, offres: Offre[]): { title: string;
       links: [
         { label: nav.atelier, href: ROUTES.atelier },
         { label: nav.collaborations, href: ROUTES.collaborations },
-        { label: nav.journal, href: ROUTES.journal },
         { label: nav.faq, href: ROUTES.faq },
         { label: nav.contact, href: ROUTES.contact },
       ],

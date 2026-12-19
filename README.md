@@ -46,11 +46,6 @@ Tant qu'une photo n'est pas fournie, un placeholder neutre au bon ratio affiche 
 Pour mettre une pièce en avant sur l'accueil : **Pages › Accueil › 5. Pièces en vedette** (4 pièces, la première
 est affichée au chargement).
 
-## Ajouter une réalisation (étude de cas pro) ou un article
-
-**Contenus › Réalisations** ou **Contenus › Journal › Add**, remplir, ajouter les photos, cocher **Publiée**, **Save**.
-Un exemple non publié sert de modèle dans chaque collection. Cocher « Mise en avant » sur une réalisation
-pour l'afficher sur la page `/entreprises`.
 
 ## Remplacer un modèle 3D
 

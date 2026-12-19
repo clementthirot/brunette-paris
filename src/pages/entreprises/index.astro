@@ -1,7 +1,7 @@
 ---
 /**
  * Page d'accueil pro (/entreprises) : point d'entrée unique des acheteurs B2B.
- * Hero · Introduction · Pourquoi un atelier artisanal · Offres · Méthode · Réalisations · FAQ · CTA.
+ * Hero · Introduction · Pourquoi un atelier artisanal · Offres · Méthode · FAQ · CTA.
  */
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/ui/Photo.astro';
@@ -9,17 +9,13 @@ import StitchSteps from '../../components/ui/StitchSteps.astro';
 import PageHero from '../../components/page/PageHero.astro';
 import Faq from '../../components/page/Faq.astro';
 import PageCta from '../../components/page/PageCta.astro';
-import RealisationCard from '../../components/cards/RealisationCard.astro';
 import {
-  getEntreprisesPage, getOffres, getRealisations, getRealisationsPage, getSettings,
+  getEntreprisesPage, getOffres, getSettings,
   offreUrl, paragraphs, faqJsonLd,
 } from '../../lib/content';
 import { ROUTES } from '../../lib/routes';
 
-const [page, offres, realisations, rPage, settings] = await Promise.all([
-  getEntreprisesPage(), getOffres(), getRealisations(), getRealisationsPage(), getSettings(),
-]);
-const featured = realisations.filter((r) => r.featured).slice(0, 3);
+const [page, offres, settings] = await Promise.all([getEntreprisesPage(), getOffres(), getSettings()]);
 const crumbs = [{ label: settings.nav.home, href: '/' }, { label: settings.nav.entreprises }];
 ---
 <Base seo={page.seo} hero="dark" image={page.hero.photo.image}
@@ -75,19 +71,6 @@ const crumbs = [{ label: settings.nav.home, href: '/' }, { label: settings.nav.e
     </div>
   </section>
 
-  {featured.length > 0 && (
-    <section class="e-real bg-light section">
-      <div class="container">
-        <div class="e-real__head">
-          <h2 class="section-title" data-reveal>{page.realisations.title}</h2>
-          <a href={ROUTES.realisations} class="link-underline" data-reveal>{page.realisations.link}</a>
-        </div>
-        <div class="e-real__grid">
-          {featured.map((r) => <RealisationCard item={r} linkLabel={rPage.labels.voir} />)}
-        </div>
-      </div>
-    </section>
-  )}
 
   <section class="e-faq bg-light section">
     <div class="container container--narrow">
@@ -119,9 +102,6 @@ const crumbs = [{ label: settings.nav.home, href: '/' }, { label: settings.nav.e
 
   .e-steps__grid { display: grid; gap: var(--space-5); }
 
-  .e-real { padding-top: 0; }
-  .e-real__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
-  .e-real__grid { display: grid; gap: var(--space-7) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 
   .e-faq { padding-top: 0; }
 

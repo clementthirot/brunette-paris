@@ -9,18 +9,16 @@ reseaux:
   instagramUrl: https://www.instagram.com/_brunette_paris/
   etsyUrl: https://www.etsy.com/shop/BrunetteParis
 nav:
-  entreprises: Entreprises
+  entreprises: Professionnels
+  particuliers: Particuliers
   creations: Créations
   atelier: L’atelier
   contact: Contact
   entreprisesHub: Vue d’ensemble
-  realisations: Réalisations
   studio: Studio cadeaux
-  echantillons: Kit d’échantillons
   toutesCreations: Toutes les créations
   surMesure: Sur-mesure
   entretien: Entretien du cuir
-  journal: Journal
   collaborations: Collaborations
   faq: Questions fréquentes
   devis: Demander un devis
@@ -33,7 +31,7 @@ footer:
   legalLabel: Mentions légales
   confidentialiteLabel: Confidentialité
   cgvLabel: Conditions générales de vente
-  particuliersTitle: Pour vous
+  particuliersTitle: Particuliers
   maisonTitle: La maison
   newsletter:
     title: Les nouvelles de l’atelier
