@@ -6,6 +6,9 @@ import { gsap, reducedMotion } from './motion';
  *  - version longue (logo du hero d'accueil) : 1,6 s au total ;
  *  - version courte (H1 des pages d'offre)   : 0,8 s au total.
  * Avec prefers-reduced-motion : état final doré affiché directement, sans reflet.
+ *
+ * Utilisée seulement dans le studio cadeaux (aperçu du marquage au clic).
+ * Au chargement des pages, voir `revealStamp` : simple apparition, sans reflet.
  */
 export function playHotStamp(el: HTMLElement, total = 1.6, delay = 0.2) {
   const deboss = el.querySelector<HTMLElement>('[data-stamp-deboss]');
@@ -31,10 +34,24 @@ export function playHotStamp(el: HTMLElement, total = 1.6, delay = 0.2) {
   return tl;
 }
 
+/**
+ * Titres dorés et logo du hero au chargement : apparition sobre en fondu,
+ * sans flou ni reflet (rendu pro et neutre).
+ */
+export function revealStamp(el: HTMLElement, duration = 0.6, delay = 0.2) {
+  const layers = el.querySelectorAll<HTMLElement>('[data-stamp-deboss], [data-stamp-gold]');
+  if (!layers.length) return;
+  if (reducedMotion()) {
+    gsap.set(layers, { opacity: 1 });
+    return;
+  }
+  return gsap.to(layers, { opacity: 1, duration, delay, ease: 'power1.out' });
+}
+
 export function initHotStamps() {
   document.querySelectorAll<HTMLElement>('[data-stamp]:not([data-stamp-ready])').forEach((el) => {
     el.dataset.stampReady = '';
-    const total = parseFloat(el.dataset.stampDuration || '1.6');
-    playHotStamp(el, total, parseFloat(el.dataset.stampDelay || '0.2'));
+    const duration = parseFloat(el.dataset.stampDuration || '0.6');
+    revealStamp(el, duration, parseFloat(el.dataset.stampDelay || '0.2'));
   });
 }
