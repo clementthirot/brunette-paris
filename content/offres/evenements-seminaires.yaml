@@ -13,7 +13,8 @@ hero:
   h1: Ateliers cuir pour vos événements
   accroche: Vos invités repartent avec une pièce qu’ils ont personnalisée eux-mêmes.
   photo:
-    alt: Invités personnalisant leur ceinture en cuir
+    alt: Invités personnalisant leur ceinture en cuir autour de l’atelier nomade d’Armonie
+    image: /src/assets/images/offres/evenements-hero-atelier-equipe.jpg
     placeholder: Plein cadre, invités autour de l’atelier nomade pendant une soirée d’entreprise
 intro:
   h2: Une animation qui laisse une trace
@@ -32,7 +33,8 @@ intro:
     c’est un souvenir concret de votre événement, et une façon élégante d’associer votre nom à un savoir-faire
     artisanal d’Île-de-France.
   photo:
-    alt: Artisane gravant des initiales sur une ceinture
+    alt: Armonie au poste de marquage, pendant un atelier en entreprise
+    image: /src/assets/images/offres/evenements-intro-armonie-presse.jpg
     placeholder: Vertical, artisane gravant des initiales au poste de marquage
 pointsCles:
   title: Ce que nous proposons
@@ -63,7 +65,8 @@ pointsCles:
     - title: Atelier découverte du cuir
       text: "Une initiation en petit groupe aux gestes du maroquinier : coupe, couture sellier, finitions. Chacun repart avec l’objet qu’il a cousu."
       photo:
-        alt: Atelier découverte du cuir
+        alt: Une participante fixe elle-même la boucle de sa ceinture
+        image: /src/assets/images/offres/evenements-atelier-decouverte.jpg
         placeholder: Carré, participants apprenant la couture main
 etapes:
   title: Comment ça se passe
@@ -79,19 +82,23 @@ etapes:
 galerie:
   title: Galerie
   photos:
-    - alt: Atelier cuir nomade lors d’une soirée d’entreprise
+    - alt: Boucles de ceinture présentées sur le bar à ceintures
+      image: /src/assets/images/offres/evenements-galerie-presentoir-boucles.jpg
       placeholder: Atelier nomade en soirée d’entreprise
     - alt: Ceinture réversible bleu marine, boucle argentée
       image: /src/assets/images/offres/evenements-galerie-boucle.jpg
       placeholder: Gros plan boucles de ceinture laiton
-    - alt: Invitée gravant ses initiales sur le cuir
+    - alt: Marquage à chaud des initiales sur une ceinture
+      image: /src/assets/images/offres/evenements-galerie-marquage-initiales.jpg
       placeholder: Invitée gravant ses initiales
     - alt: Ceinture en cuir bleu marine et boucle dorée
       image: /src/assets/images/offres/evenements-galerie-ceinture.jpg
       placeholder: Ceintures terminées alignées sur l’établi
-    - alt: Atelier cuir sur un salon professionnel
+    - alt: Remise des ceintures personnalisées sur le stand de l’atelier
+      image: /src/assets/images/offres/evenements-galerie-remise-invitee.jpg
       placeholder: Stand atelier en salon professionnel
-    - alt: Mains et outils sur l’établi nomade
+    - alt: Montage de la boucle sur l’établi nomade
+      image: /src/assets/images/offres/evenements-galerie-montage-boucle.jpg
       placeholder: Mains et outils sur l’établi nomade
     - alt: Porte-clés chat en cuir, fabriqués en France
       image: /src/assets/images/offres/evenements-galerie-porte-cles.jpg

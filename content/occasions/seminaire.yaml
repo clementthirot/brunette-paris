@@ -12,7 +12,8 @@ hero:
     Un séminaire réussi se prolonge dans un objet. Offrez à vos participants une pièce en cuir à vos
     couleurs, faite main pour l’occasion.
   photo:
-    alt: Cadeaux de séminaire en cuir posés sur une table de réunion
+    alt: Remise des ceintures en cuir personnalisées aux invités d’un séminaire
+    image: /src/assets/images/occasions/seminaire-remise-ceintures.jpg
     placeholder: Table de séminaire dressée, étiquettes de bagage en cuir marquées au logo devant chaque place
 carte: Pour prolonger un événement dans un objet que l’on garde.
 intro:

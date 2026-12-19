@@ -148,3 +148,30 @@ Liste complète :
 ## Photos écartées d’office
 
 Textes incrustés (7, 11, 23, 35, 125, 127, 138, 158), bandes noires de story (17, 27, 47, 55, 60, 66, 68, 78), marque tierce visible (133), hors sujet (fleurs, serre-têtes, portraits sans cuir : 44, 48, 104, 111, 112, 136, 142 à 148), définition trop faible pour leur emplacement (photos de 446 × 792 px : 15, 25, 26, 28, 31, 34, 57…).
+
+## Shooting golf du 05-06 (ajout du 19/12/2026, 17 photos)
+
+Source : `_sources/shooting/shooting 05-06/` (25 photos d’une prestation d’Armonie sur un golf : bar à ceintures et remise de ceintures personnalisées à des clients professionnels). Les numéros renvoient à `_sources/planches-shooting/index.csv` (planche : `_sources/planches-shooting/planche-01.jpg`). Photos réduites à 2400 px de grand côté avant d’entrer dans le dépôt.
+
+| Page | Emplacement | N° | Fichier | Contenu (champ) | Pourquoi |
+|---|---|---|---|---|---|
+| Entreprises › Événements | Hero plein cadre | 4 | `src/assets/images/offres/evenements-hero-atelier-equipe.jpg` | `content/offres/evenements-seminaires.yaml` › `hero.photo` | L’atelier nomade en action, invités au travail autour d’Armonie : exactement le sujet attendu. |
+| Entreprises › Événements | Intro (vertical) | 3 | `src/assets/images/offres/evenements-intro-armonie-presse.jpg` | `…` › `intro.photo` | Armonie au poste de marquage, souriante, format vertical d’origine. |
+| Entreprises › Événements | Point clé, atelier découverte (1:1) | 8 | `src/assets/images/offres/evenements-atelier-decouverte.jpg` | `…` › `pointsCles.items[4].photo` | Les mains d’une participante qui monte sa propre ceinture. |
+| Entreprises › Événements | Galerie, image 1 | 5 | `src/assets/images/offres/evenements-galerie-presentoir-boucles.jpg` | `…` › `galerie.photos[0]` | Présentoir des boucles du bar à ceintures. |
+| Entreprises › Événements | Galerie, image 3 | 11 | `src/assets/images/offres/evenements-galerie-marquage-initiales.jpg` | `…` › `galerie.photos[2]` | Marquage à chaud sur la presse, en plein geste. |
+| Entreprises › Événements | Galerie, image 5 | 25 | `src/assets/images/offres/evenements-galerie-remise-invitee.jpg` | `…` › `galerie.photos[4]` | Remise des ceintures sur le stand, à l’extérieur. |
+| Entreprises › Événements | Galerie, image 6 | 7 | `src/assets/images/offres/evenements-galerie-montage-boucle.jpg` | `…` › `galerie.photos[5]` | Mains et tournevis : le montage de la boucle sur l’établi nomade. |
+| Cadeaux › Séminaire | Hero | 24 | `src/assets/images/occasions/seminaire-remise-ceintures.jpg` | `content/occasions/seminaire.yaml` › `hero.photo` | Remise des cadeaux aux invités, cadre élégant, aucun logo de client. |
+| Entreprises › Hôtellerie, restauration et golf | Carte de l’offre (vertical) | 23 | `src/assets/images/offres/golf-carte-remise-pochettes.jpg` | `content/offres/hotellerie-restauration-golf.yaml` › `card.photo` | Remise des pièces sur le golf, format vertical. |
+| Entreprises › Hôtellerie, restauration et golf | Hero plein cadre | 20 | `src/assets/images/offres/golf-hero-remise-green.jpg` | `…` › `hero.photo` | Le geste de remise au bord du green, lumineux. |
+| Entreprises › Hôtellerie, restauration et golf | Intro (vertical) | 21 | `src/assets/images/offres/golf-intro-invite-pochette.jpg` | `…` › `intro.photo` | Un joueur reçoit sa pochette, terrasse du golf en fond. |
+| Entreprises › Hôtellerie, restauration et golf | Galerie, image 3 | 18 | `src/assets/images/offres/golf-galerie-pochette-mains.jpg` | `…` › `galerie.photos[2]` | Pochette passée de main en main, jardins du golf. |
+| Entreprises › Hôtellerie, restauration et golf | Galerie, image 4 | 19 | `src/assets/images/offres/golf-galerie-pochette-green.jpg` | `…` › `galerie.photos[3]` | Pochette tendue au-dessus du green. |
+| Entreprises › Hôtellerie, restauration et golf | Galerie, image 5 | 14 | `src/assets/images/offres/golf-galerie-caracteres-laiton.jpg` | `…` › `galerie.photos[4]` | Caractères en laiton du marquage à chaud : le nom de l’établissement en devenir. |
+| Cadeaux › Golf | Hero | 22 | `src/assets/images/occasions/golf-hero-evenement.jpg` | `content/occasions/golf.yaml` › `hero.photo` | Terrasse du golf pendant l’événement, cadeaux au premier plan. Préférée à la 9, où les logos des clients prennent toute l’image. |
+| Entreprises › Marques | Galerie, image 2 | 16 | `src/assets/images/offres/marques-galerie-ceinture-logo.jpg` | `content/offres/sur-mesure.yaml` › `galerie.photos[1]` | Ceinture marquée au logo d’une entreprise cliente. |
+| Entreprises › Marques | Galerie, image 6 | 17 | `src/assets/images/offres/marques-galerie-pochettes-pretes.jpg` | `…` › `galerie.photos[5]` | Pochettes étiquetées alignées : pièces prêtes à être remises. |
+
+Non utilisées : 1, 2, 6, 9, 10, 12, 13, 15 (bonnes photos, gardées en réserve : 15 et 12 conviendraient au point clé « Bar à ceintures », 9 montre les logos des clients en grand).
+Toujours vides : protège-menus, porte-addition, protège-clubs, étui de carte de score, étiquettes de bagage, fiches des pièces, studio, collaborations, rivet gravé (aucune photo de ces objets dans le shooting).
