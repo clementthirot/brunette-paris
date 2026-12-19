@@ -38,9 +38,6 @@ etapes:
       text: Une première pièce réalisée pour validation avant de lancer la série.
     - title: Fabrication et livraison
       text: Fabrication à l’atelier, contrôle pièce par pièce, livraison ou remise en main propre.
-realisations:
-  title: Ils nous ont confié leur projet
-  link: Voir toutes les réalisations
 faq:
   title: Les questions des entreprises
   items:

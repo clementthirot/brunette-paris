@@ -26,9 +26,6 @@ const { liens } = studio;
           </li>
         ))}
       </ul>
-      {liens.realisations && liens.realisationsUrl && (
-        <p class="occ__more" data-reveal><a href={liens.realisationsUrl} class="link-underline">{liens.realisations}</a></p>
-      )}
     </div>
   </section>
 )}
@@ -52,5 +49,4 @@ const { liens } = studio;
   .bg-dark .occ__text { color: var(--fg-on-dark-muted); }
   .occ__arrow { position: absolute; top: var(--space-5); right: var(--space-5); transition: transform var(--dur-fast); }
   .occ__card:hover .occ__arrow { transform: translateX(4px); }
-  .occ__more { margin-top: var(--space-6); font-size: var(--text-sm); }
 </style>

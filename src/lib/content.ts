@@ -17,23 +17,18 @@ export const getAtelier = () => must(reader.singletons.atelier.read(), 'atelier'
 export const getContact = () => must(reader.singletons.contact.read(), 'contact');
 export const getStudio = () => must(reader.singletons.studio.read(), 'studio');
 export const getCalendrier = () => must(reader.singletons.calendrier.read(), 'calendrier');
-export const getEchantillons = () => must(reader.singletons.echantillons.read(), 'echantillons');
 export const getLegal = () => must(reader.singletons.legal.read(), 'legal');
 export const getConfidentialite = () => must(reader.singletons.confidentialite.read(), 'confidentialite');
 export const getCgv = () => must(reader.singletons.cgv.read(), 'cgv');
 export const getEntreprisesPage = () => must(reader.singletons.entreprisesPage.read(), 'entreprisesPage');
-export const getRealisationsPage = () => must(reader.singletons.realisationsPage.read(), 'realisationsPage');
 export const getSurMesure = () => must(reader.singletons.surMesure.read(), 'surMesure');
 export const getEntretien = () => must(reader.singletons.entretien.read(), 'entretien');
 export const getFaq = () => must(reader.singletons.faq.read(), 'faq');
-export const getJournalPage = () => must(reader.singletons.journalPage.read(), 'journalPage');
 export const getCollaborationsPage = () => must(reader.singletons.collaborationsPage.read(), 'collaborationsPage');
 
 export type Piece = Awaited<ReturnType<typeof getPieces>>[number];
 export type Offre = Awaited<ReturnType<typeof getOffres>>[number];
-export type Realisation = Awaited<ReturnType<typeof getRealisations>>[number];
 export type Collaboration = Awaited<ReturnType<typeof getCollaborations>>[number];
-export type Article = Awaited<ReturnType<typeof getArticles>>[number];
 export type Photo = { image: string | null; alt: string; placeholder: string; position?: string };
 
 export async function getPieces() {
@@ -53,15 +48,6 @@ export async function getAuthorizedReferences() {
   return all.filter(({ entry }) => entry.authorized && entry.logo).map(({ slug, entry }) => ({ slug, ...entry }));
 }
 
-/** Réalisations publiées, les plus récentes en premier. */
-export async function getRealisations() {
-  const all = await reader.collections.realisations.all();
-  return all
-    .filter(({ entry }) => entry.published)
-    .map(({ slug, entry }) => ({ slug, ...entry }))
-    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
-}
-
 /** Collaborations publiées, dans l'ordre choisi dans Keystatic. */
 export async function getCollaborations() {
   const all = await reader.collections.collaborations.all();
@@ -69,15 +55,6 @@ export async function getCollaborations() {
     .filter(({ entry }) => entry.published)
     .map(({ slug, entry }) => ({ slug, ...entry }))
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-}
-
-/** Articles du journal publiés, les plus récents en premier. */
-export async function getArticles() {
-  const all = await reader.collections.articles.all();
-  return all
-    .filter(({ entry }) => entry.published)
-    .map(({ slug, entry }) => ({ slug, ...entry }))
-    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
 
 /** Découpe un texte multiligne en paragraphes (une ligne vide = nouveau paragraphe). */
@@ -90,7 +67,6 @@ export const formatDate = (iso?: string | null) =>
 
 export const offreUrl = (slug: string) => `/entreprises/${slug}`;
 export const STUDIO_URL = '/entreprises/studio-cadeaux';
-export const ECHANTILLONS_URL = '/entreprises/echantillons';
 export const occasionUrl = (slug: string) => `/entreprises/cadeaux/${slug}`;
 
 export type Occasion = Awaited<ReturnType<typeof getOccasions>>[number];
@@ -122,9 +98,7 @@ export async function studioLink(preset: { piece?: string; cuir?: string; marqua
   return `${STUDIO_URL}?${q}#studio`;
 }
 export const pieceUrl = (slug: string) => `/creations/${slug}`;
-export const realisationUrl = (slug: string) => `/entreprises/realisations/${slug}`;
 export const collaborationUrl = (slug: string) => `/collaborations/${slug}`;
-export const articleUrl = (slug: string) => `/journal/${slug}`;
 
 /** Données structurées FAQPage (Google) à partir d'une liste de questions. */
 // Seules les réponses rédigées sont déclarées (pas de « TODO » ni de « [À CONFIRMER] » dans Google).

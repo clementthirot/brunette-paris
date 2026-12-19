@@ -10,7 +10,6 @@ import HotStampText from '../../../components/ui/HotStampText.astro';
 import Photo from '../../../components/ui/Photo.astro';
 import CtaFinal from '../../../components/ui/CtaFinal.astro';
 import DeadlineBanner from '../../../components/b2b/DeadlineBanner.astro';
-import SamplesTeaser from '../../../components/b2b/SamplesTeaser.astro';
 import OccasionList from '../../../components/b2b/OccasionList.astro';
 import { getOccasions, getSettings, getStudio, studioLink, isAnswerReady, type Occasion } from '../../../lib/content';
 import { thumbSvg } from '../../../scripts/studio-shapes';
@@ -103,7 +102,6 @@ const ld = o.faq.items.length
     </section>
   )}
 
-  <SamplesTeaser />
 
   <!-- Questions fréquentes -->
   {o.faq.items.length > 0 && (
