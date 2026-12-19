@@ -22,6 +22,15 @@ export async function getStaticPaths() {
 const { offre } = Astro.props as { offre: Offre };
 const settings = await getSettings();
 
+// Masquage temporaire (validation du 19/12/2026) : les cartes et images de galerie dont la photo
+// n'est pas encore fournie sont retirées, et la section entière disparaît si elle est vide.
+// Repasser MASQUER_SANS_PHOTO à false pour réafficher les « Photo à venir ».
+const MASQUER_SANS_PHOTO = true;
+const aPhoto = (p?: { image?: string | null } | null) => !MASQUER_SANS_PHOTO || Boolean(p?.image);
+const cartes = offre.pointsCles.items.filter((c) => aPhoto(c.photo));
+const galerie = offre.galerie.photos.filter((p) => aPhoto(p));
+const introPhoto = aPhoto(offre.intro.photo);
+
 // Prestation B2B rattachée à l'entreprise (données structurées Service).
 const serviceLd = {
   '@context': 'https://schema.org',
@@ -74,18 +83,21 @@ const faqLd = faqReady.length
         <p data-reveal>{offre.intro.paragraph1}</p>
         <p data-reveal>{offre.intro.paragraph2}</p>
       </div>
-      <div class="o-intro__media">
-        <div data-parallax><Photo photo={offre.intro.photo} ratio="3 / 4" /></div>
-      </div>
+      {introPhoto && (
+        <div class="o-intro__media">
+          <div data-parallax><Photo photo={offre.intro.photo} ratio="3 / 4" /></div>
+        </div>
+      )}
     </div>
   </section>
 
   <!-- 3. Ce que nous proposons : cartes en cascade (0,1 s d'écart) -->
+  {cartes.length > 0 && (
   <section class="o-cards bg-light section">
     <div class="container">
       <h2 class="section-title" data-reveal>{offre.pointsCles.title}</h2>
       <ul role="list" class="o-cards__grid" data-reveal-group="0.1">
-        {offre.pointsCles.items.map((c) => (
+        {cartes.map((c) => (
           <li class="o-card" data-reveal>
             <Photo photo={c.photo} ratio="1" />
             <h3 class="o-card__title">{c.title}</h3>
@@ -95,6 +107,7 @@ const faqLd = faqReady.length
       </ul>
     </div>
   </section>
+  )}
 
   <!-- 4. Comment ça se passe : 4 étapes verticales reliées par la ligne de couture -->
   <section class="o-steps bg-light section">
@@ -105,11 +118,13 @@ const faqLd = faqReady.length
   </section>
 
   <!-- 5. Galerie masonry + visionneuse plein écran -->
-  <section class="o-gallery bg-light section">
-    <div class="container">
-      <Gallery photos={offre.galerie.photos} title={offre.galerie.title} />
-    </div>
-  </section>
+  {galerie.length > 0 && (
+    <section class="o-gallery bg-light section">
+      <div class="container">
+        <Gallery photos={galerie} title={offre.galerie.title} />
+      </div>
+    </section>
+  )}
 
   <!-- 6. Questions fréquentes (données structurées FAQPage) -->
   {offre.faq.items.length > 0 && (

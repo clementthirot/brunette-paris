@@ -6,13 +6,15 @@ seo:
 card:
   phrase: Protège-menus, porte-additions et accessoires de golf pour les établissements qui soignent chaque détail.
   photo:
-    alt: Protège-menu en cuir sur une table dressée
+    alt: Armonie remet les pièces en cuir personnalisées aux joueurs d’un golf
+    image: /src/assets/images/offres/golf-carte-remise-pochettes.jpg
     placeholder: Protège-menu en cuir sur table de restaurant dressée (vertical)
 hero:
   h1: Le détail qui fait l'expérience
   accroche: Des accessoires en cuir pour les établissements qui soignent chaque geste.
   photo:
-    alt: Salle de restaurant avec protège-menus en cuir
+    alt: Remise d’une ceinture personnalisée au bord du green
+    image: /src/assets/images/offres/golf-hero-remise-green.jpg
     placeholder: Plein cadre, table de restaurant gastronomique avec protège-menu en cuir
 intro:
   h2: L'art de recevoir, jusqu'au menu
@@ -29,7 +31,8 @@ intro:
     supporter un usage quotidien et se patiner avec élégance. Le nom de votre établissement est frappé à chaud
     ou doré : une signature sobre, qui traverse les saisons sans s’effacer.
   photo:
-    alt: Porte-addition en cuir
+    alt: Un joueur découvre sa ceinture en cuir personnalisée
+    image: /src/assets/images/offres/golf-intro-invite-pochette.jpg
     placeholder: Vertical, porte-addition en cuir tenu en main par un serveur
 pointsCles:
   title: Ce que nous proposons
@@ -72,11 +75,14 @@ galerie:
       placeholder: Table dressée avec protège-menu
     - alt: Porte-addition en cuir sur nappe blanche
       placeholder: Porte-addition posé sur nappe blanche
-    - alt: Protège-clubs de golf en cuir
+    - alt: Pochette remise de main en main, jardins du golf en fond
+      image: /src/assets/images/offres/golf-galerie-pochette-mains.jpg
       placeholder: Protège-clubs en cuir alignés
-    - alt: Étui de carte de score sur le green
+    - alt: Pochette de ceinture tendue au-dessus du green
+      image: /src/assets/images/offres/golf-galerie-pochette-green.jpg
       placeholder: Étui golf posé sur le green
-    - alt: Nom d’établissement marqué à chaud dans le cuir
+    - alt: Caractères en laiton pour le marquage à chaud des noms
+      image: /src/assets/images/offres/golf-galerie-caracteres-laiton.jpg
       placeholder: Macro nom d’établissement gravé à chaud
     - alt: Pochette en cuir pour clé d’hôtel
       placeholder: Pochette en cuir pour clé d’hôtel

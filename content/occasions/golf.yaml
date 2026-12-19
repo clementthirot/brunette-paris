@@ -12,7 +12,8 @@ hero:
     Pour un tournoi d’entreprise, un trophée ou la boutique d’un club, des accessoires de golf en cuir faits
     main, à vos couleurs.
   photo:
-    alt: Protège-club de golf en cuir sur un green
+    alt: Invités d’une journée d’entreprise sur la terrasse d’un golf, cadeaux en cuir prêts à être remis
+    image: /src/assets/images/occasions/golf-hero-evenement.jpg
     placeholder: Protège-club en cuir marqué d’un logo, sur un sac de golf au bord du green
 carte: Pour un tournoi d’entreprise, un trophée ou la boutique d’un club.
 intro:

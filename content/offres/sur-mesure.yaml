@@ -82,7 +82,8 @@ galerie:
     - alt: Pièces d’un sac et ceinture assortie en cours de fabrication
       image: /src/assets/images/offres/marques-galerie-prototype.jpg
       placeholder: Prototype et gabarit papier sur l’établi
-    - alt: Logo en dorure à chaud sur cuir
+    - alt: Ceinture en cuir noir marquée au logo d’une entreprise
+      image: /src/assets/images/offres/marques-galerie-ceinture-logo.jpg
       placeholder: Macro logo en dorure à chaud
     - alt: Série de pièces en cuir bleu et noir découpées
       image: /src/assets/images/offres/marques-galerie-serie.jpg
@@ -91,7 +92,8 @@ galerie:
       placeholder: Protège-caméra en situation
     - alt: Couverture de vinyle en cuir
       placeholder: Couverture de vinyle en cuir
-    - alt: Pièces emballées prêtes à la livraison
+    - alt: Pièces emballées et étiquetées, prêtes à être remises
+      image: /src/assets/images/offres/marques-galerie-pochettes-pretes.jpg
       placeholder: Pièces emballées prêtes à la livraison
 faq:
   title: Questions fréquentes
