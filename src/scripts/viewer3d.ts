@@ -20,6 +20,7 @@ export async function mountViewer(el: HTMLElement) {
   const THREE = await import('three');
   const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
   const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+  const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
   const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
   const { RoundedBoxGeometry } = await import('three/examples/jsm/geometries/RoundedBoxGeometry.js');
 
@@ -66,7 +67,8 @@ export async function mountViewer(el: HTMLElement) {
 
   const pivot = new THREE.Group();
   scene.add(pivot);
-  const loader = new GLTFLoader();
+  // Les .glb du flux Tripo sont compressés en meshopt (scripts/modeles-3d/optimiser-glb.sh)
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
   // --- Forme provisoire « en cuir » ------------------------------------------
   /** Grain pleine fleur procédural (cellules irrégulières) : sert de relief et de rugosité. */
@@ -224,7 +226,8 @@ export async function mountViewer(el: HTMLElement) {
     return group;
   }
 
-  // Ombre portée douce sous l'objet (dégradé radial sur un plan)
+  // Ombre portée douce sous l'objet (dégradé radial sur un plan), recalée sous chaque pièce chargée
+  let shadow: THREE_NS.Mesh;
   {
     const c = document.createElement('canvas');
     c.width = c.height = 128;
@@ -234,13 +237,37 @@ export async function mountViewer(el: HTMLElement) {
     g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 128, 128);
-    const shadow = new THREE.Mesh(
+    shadow = new THREE.Mesh(
       new THREE.PlaneGeometry(2.6, 2.6),
       new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })
     );
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.y = -0.9;
     scene.add(shadow);
+  }
+
+  /**
+   * Rendu cuir des modèles importés : textures nettes en vue rasante (anisotropie) et
+   * matière jamais métallique sans carte de métal (le laiton est décrit par la carte).
+   * La rugosité « cuir » est déjà réglée dans le fichier par scripts/modeles-3d/optimiser-glb.mjs.
+   */
+  function leatherFinish(root: THREE_NS.Object3D) {
+    const aniso = renderer.capabilities.getMaxAnisotropy();
+    root.traverse((o) => {
+      const mesh = o as THREE_NS.Mesh;
+      if (!mesh.isMesh) return;
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      mats.forEach((m) => {
+        const mat = m as THREE_NS.MeshStandardMaterial;
+        if (!mat.isMeshStandardMaterial) return;
+        [mat.map, mat.normalMap, mat.roughnessMap, mat.metalnessMap].forEach((t) => {
+          if (t) t.anisotropy = aniso;
+        });
+        if (!mat.metalnessMap) mat.metalness = Math.min(mat.metalness, 0.1);
+        mat.envMapIntensity = 0.9;
+        mat.needsUpdate = true;
+      });
+    });
   }
 
   /** Centre et met à l'échelle n'importe quel modèle pour qu'il tienne dans le cadre. */
@@ -251,12 +278,15 @@ export async function mountViewer(el: HTMLElement) {
     const scale = 1.55 / Math.max(size.x, size.y, size.z || 1);
     obj.position.sub(center.multiplyScalar(scale));
     obj.scale.setScalar(scale);
+    // L'ombre se pose juste sous la pièce plutôt qu'à une hauteur fixe
+    shadow.position.y = -(size.y * scale) / 2 - 0.08;
   }
 
   async function build(src: Source): Promise<THREE_NS.Object3D> {
     if (src.model) {
       try {
         const gltf = await loader.loadAsync(src.model);
+        leatherFinish(gltf.scene);
         return gltf.scene;
       } catch (err) {
         console.warn('[viewer3d] Modèle introuvable, forme provisoire affichée :', src.model, err);
