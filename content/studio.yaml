@@ -20,6 +20,7 @@ etapes:
   suivant: Suivant
 # TODO : prix, quantités minimum et délais indicatifs à valider avec Armonie avant la mise en ligne.
 pieces:
+  # Démo technique : trois pièces, chacune modélisée en 3D dans l’aperçu (src/scripts/studio3d.ts).
   - nom: Porte-clés
     texte: Le petit objet que l’on garde toute une vie. Idéal pour un séminaire ou une première attention.
     forme: porte-cles
@@ -31,69 +32,6 @@ pieces:
       alt: Porte-clés chat en cuir argenté
       image: /src/assets/images/studio/porte-cles.jpg
       placeholder: Porte-clés en cuir, fond neutre
-  - nom: Porte-cartes
-    texte: Fin, cousu main, glissé dans une poche de veste. Le cadeau collaborateur par excellence.
-    forme: porte-cartes
-    prixMin: 42
-    prixMax: 58
-    quantiteMin: 15
-    delaiSemaines: 4
-    photo:
-      alt: Porte-cartes en cuir doré et poulain léopard
-      image: /src/assets/images/studio/porte-cartes.jpg
-      placeholder: Porte-cartes en cuir, fond neutre
-  - nom: Étiquette de bagage
-    texte: Pour les voyageurs, les clients d’un hôtel ou les invités d’un séjour d’entreprise.
-    forme: etiquette
-    prixMin: 26
-    prixMax: 36
-    quantiteMin: 20
-    delaiSemaines: 3
-    photo:
-      alt: Étiquette de bagage en cuir
-      placeholder: Étiquette de bagage en cuir, fond neutre
-  - nom: Portefeuille
-    texte: Une pièce de caractère pour remercier un partenaire, un client fidèle ou un dirigeant.
-    forme: portefeuille
-    prixMin: 110
-    prixMax: 150
-    quantiteMin: 10
-    delaiSemaines: 5
-    photo:
-      alt: Portefeuille en cuir brun, ouvert
-      image: /src/assets/images/studio/portefeuille.jpg
-      placeholder: Portefeuille en cuir, fond neutre
-  - nom: Protège-club de golf
-    texte: Pour un trophée, un tournoi d’entreprise ou la boutique d’un golf.
-    forme: golf
-    prixMin: 75
-    prixMax: 98
-    quantiteMin: 10
-    delaiSemaines: 5
-    photo:
-      alt: Protège-club de golf en cuir
-      placeholder: Protège-club de golf en cuir, fond neutre
-  - nom: Trousse de voyage
-    texte: Une trousse souple et généreuse, compagne des déplacements de vos équipes.
-    forme: trousse
-    prixMin: 85
-    prixMax: 120
-    quantiteMin: 10
-    delaiSemaines: 5
-    photo:
-      alt: Pochette en cuir et daim bleu nuit
-      image: /src/assets/images/studio/trousse.jpg
-      placeholder: Trousse de voyage en cuir, fond neutre
-  - nom: Sous-main ou set de table
-    texte: Pour les bureaux d’une direction, les chambres d’un hôtel ou les tables d’un restaurant.
-    forme: sous-main
-    prixMin: 65
-    prixMax: 95
-    quantiteMin: 10
-    delaiSemaines: 4
-    photo:
-      alt: Sous-main en cuir
-      placeholder: Sous-main en cuir sur un bureau
   - nom: Couverture de vinyle
     texte: Une édition spéciale habillée de cuir, pour un label, un artiste ou un lancement.
     forme: vinyle
@@ -104,6 +42,17 @@ pieces:
     photo:
       alt: Couverture de vinyle en cuir
       placeholder: Couverture de vinyle en cuir, fond neutre
+  # TODO : prix, minimum et délai du protège-menu à valider avec Armonie.
+  - nom: Protège-menu
+    texte: Pour la carte d’un restaurant, d’un hôtel ou d’un club-house, à votre nom, qui se patine service après service.
+    forme: menu
+    prixMin: 65
+    prixMax: 95
+    quantiteMin: 10
+    delaiSemaines: 5
+    photo:
+      alt: Protège-menu en cuir
+      placeholder: Protège-menu en cuir, fond neutre
 # TODO : nuanciers à remplacer par les cuirs réellement disponibles à l’atelier.
 cuirs:
   - nom: Naturel
@@ -157,11 +106,6 @@ marquages:
     rendu: argent
     supplementUnitaire: 4
     fraisFixes: 90
-  - nom: Rivet gravé
-    texte: Un rivet de laiton gravé à votre logo, fixé dans le cuir.
-    rendu: rivet
-    supplementUnitaire: 6
-    fraisFixes: 60
 paliers:
   - aPartirDe: 50
     remise: 8

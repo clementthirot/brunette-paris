@@ -1,7 +1,7 @@
 ---
 /**
  * Studio cadeaux : configurateur de cadeau d'entreprise en cuir.
- * Choix de la pièce, du cuir, du fil et du marquage, aperçu du logo marqué à chaud,
+ * Choix de la pièce, du cuir, du fil et du marquage, aperçu 3D du logo marqué dans le cuir,
  * estimation indicative et envoi d'un brief (service de formulaire ou, à défaut, messagerie).
  * Tous les textes, pièces, cuirs, marquages et prix sont éditables dans Keystatic › Studio cadeaux.
  */
@@ -102,43 +102,14 @@ const ld = [{
     <div class="container studio__grid">
       <!-- Aperçu (colonne collante) -->
       <div class="studio__aside">
-        <figure class="stage" data-stage aria-live="polite">
-          <svg class="stage__svg" viewBox="0 0 400 400" role="img" aria-labelledby="stage-title">
-            <title id="stage-title" data-stage-title>{defaultPiece?.nom}</title>
-            <defs>
-              <filter id="studio-grain" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" />
-                <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.1" />
-              </filter>
-              <radialGradient id="studio-light" cx="38%" cy="30%" r="80%">
-                <stop offset="0" stop-color="#fff" stop-opacity=".22" />
-                <stop offset=".55" stop-color="#fff" stop-opacity="0" />
-                <stop offset="1" stop-color="#000" stop-opacity=".35" />
-              </radialGradient>
-              <linearGradient id="studio-metal" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#8d7753" />
-                <stop offset=".45" stop-color="#f1e1c4" />
-                <stop offset="1" stop-color="#8d7753" />
-              </linearGradient>
-              <clipPath id="studio-clip"><path data-shape-clip d="" /></clipPath>
-            </defs>
-            <ellipse cx="200" cy="360" rx="150" ry="14" fill="#000" opacity=".45" />
-            <g data-shape-under></g>
-            <path data-shape-body d="" class="stage__leather" />
-            <g clip-path="url(#studio-clip)">
-              <rect width="400" height="400" filter="url(#studio-grain)" opacity=".35" style="mix-blend-mode:multiply" />
-              <rect width="400" height="400" fill="url(#studio-light)" />
-            </g>
-            <g data-shape-extra></g>
-            <path data-shape-stitch d="" class="stage__stitch" />
-          </svg>
-          <!-- Logo marqué (positionné sur la zone de marquage de la silhouette) -->
-          <div class="mark" data-mark data-render="sec" data-stamp-duration="1.2" data-stamp-delay="0">
-            <span class="mark__rivet" aria-hidden="true"></span>
-            <span class="mark__shadow" data-stamp-deboss><span class="mark__layer mark__deboss"></span></span>
-            <span class="mark__layer mark__gold" data-stamp-gold></span>
-            <span class="mark__layer mark__sheen" data-stamp-sheen></span>
-          </div>
+        <figure class="stage" data-stage role="img" aria-label={`Aperçu 3D : ${defaultPiece?.nom ?? ''}`}>
+          <!-- Silhouettes dessinées : affichées le temps du chargement de la 3D, ou sans WebGL -->
+          {s.pieces.map((p, i) => (
+            <div class="stage__poster" data-poster={p.forme} hidden={i !== 0} set:html={thumbSvg(p.forme)} />
+          ))}
+          <!-- Vue 3D : la pièce, son cuir et le logo pressé dans la matière (scripts/studio3d.ts) -->
+          <div class="stage__3d" data-stage3d data-grain="/textures/cuir-grain-1024.webp"></div>
+          <p class="stage__hint" aria-hidden="true">Faites tourner la pièce</p>
           <figcaption class="stage__caption" data-stage-caption></figcaption>
         </figure>
 
@@ -357,16 +328,25 @@ const ld = [{
     border: 1px solid var(--ink-800);
     overflow: hidden;
   }
-  .stage__svg { width: 100%; height: 100%; display: block; }
-  .stage__leather { fill: var(--leather, #8a4a24); transition: fill var(--dur-base) var(--ease-out); }
-  .stage__stitch {
-    fill: none;
-    stroke: var(--thread, #e1be80);
-    stroke-width: 2.2;
-    stroke-dasharray: 6 5;
-    stroke-linecap: round;
-    transition: stroke var(--dur-base);
+  .stage__poster { position: absolute; inset: 12%; display: grid; place-items: center; transition: opacity var(--dur-base) var(--ease-out); }
+  .stage__poster :global(svg) { width: 100%; height: 100%; }
+  .stage.is-3d .stage__poster { opacity: 0; }
+  .stage__3d { position: absolute; inset: 0; cursor: grab; }
+  .stage__3d.is-grabbing { cursor: grabbing; }
+  .stage__3d :global(canvas) { width: 100%; height: 100%; display: block; }
+  .stage__hint {
+    position: absolute;
+    right: var(--space-4);
+    top: var(--space-3);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-ui);
+    text-transform: uppercase;
+    color: var(--fg-on-dark-muted);
+    opacity: 0;
+    transition: opacity var(--dur-base);
+    pointer-events: none;
   }
+  .stage.is-3d .stage__hint { opacity: 0.8; }
   .stage__caption {
     position: absolute;
     left: var(--space-4);
@@ -375,59 +355,8 @@ const ld = [{
     letter-spacing: var(--tracking-ui);
     text-transform: uppercase;
     color: var(--fg-on-dark-muted);
+    pointer-events: none;
   }
-
-  /* Logo marqué */
-  .mark { position: absolute; display: grid; place-items: center; pointer-events: none; }
-  .mark > * { grid-area: 1 / 1; width: 100%; height: 100%; }
-  .mark__layer { display: block; }
-  .mark__shadow > .mark__layer { width: 100%; height: 100%; }
-  .mark[data-kind='logo'] .mark__layer {
-    -webkit-mask: var(--logo) center / contain no-repeat;
-    mask: var(--logo) center / contain no-repeat;
-  }
-  .mark[data-kind='text'] .mark__layer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-    font-family: var(--font-serif);
-    font-size: var(--mark-fs, 1.4rem);
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-    line-height: 1;
-  }
-  .mark[data-kind='text'] .mark__layer::after { content: var(--txt); }
-  .mark__shadow { display: block; filter: drop-shadow(0 -1px 0 rgb(0 0 0 / 0.7)) drop-shadow(0 1px 0 rgb(255 236 205 / 0.2)); }
-  .mark__deboss { background-color: color-mix(in srgb, var(--leather) 55%, #000); }
-  .mark[data-kind='text'] .mark__deboss { background-color: transparent; color: color-mix(in srgb, var(--leather) 55%, #000); -webkit-background-clip: initial; background-clip: initial; }
-  .mark__gold { background: var(--gold-gradient); background-size: 200% 100%; background-position: 30% 0; }
-  .mark[data-render='argent'] .mark__gold {
-    background-image: linear-gradient(100deg, #8c8f93 0%, #d9dcdf 30%, #ffffff 46%, #b9bdc2 62%, #7d8186 100%);
-  }
-  .mark[data-render='sec'] .mark__gold { background-image: none; background-color: color-mix(in srgb, var(--leather) 72%, #000); }
-  .mark__sheen {
-    background: linear-gradient(105deg, transparent 42%, rgb(255 250 236 / 0.95) 50%, transparent 58%);
-    background-size: 300% 100%;
-    background-position: 100% 0;
-    opacity: 0;
-    mix-blend-mode: screen;
-  }
-  .mark__rivet { display: none; }
-  .mark[data-render='rivet'] .mark__rivet {
-    display: block;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff3d6, #d9b77a 35%, #8d7753 75%, #5a4a30);
-    box-shadow: 0 3px 6px rgb(0 0 0 / 0.5), inset 0 -2px 3px rgb(0 0 0 / 0.35);
-  }
-  .mark[data-render='rivet'] .mark__shadow,
-  .mark[data-render='rivet'] .mark__gold,
-  .mark[data-render='rivet'] .mark__sheen { width: 62%; height: 62%; }
-  .mark[data-render='rivet'] .mark__gold { background-image: none; background-color: #3c3429; }
-  .mark[data-render='rivet'] .mark__deboss { background-color: rgb(255 255 255 / 0.35); }
-  .mark[data-kind='text'][data-render='rivet'] .mark__deboss { background-color: transparent; color: rgb(255 255 255 / 0.35); }
 
   /* --- Estimation --- */
   .estimate { padding: var(--space-5); border: 1px solid var(--ink-700); display: grid; gap: var(--space-3); }
@@ -621,7 +550,9 @@ const ld = [{
     [data-brief-fields], [data-brief-actions], .step__title, .brief__status { display: none !important; }
     .studio, .studio :global(*) { background: #fff !important; color: #000 !important; border-color: #999 !important; }
     .stage { background: #fff !important; max-width: 12cm; position: static; }
-    .stage__svg rect, .stage__svg ellipse { display: none; }
+    .stage__3d, .stage__hint { display: none; }
+    .stage__poster { position: static; }
+    .stage__poster[hidden] { display: none; }
     .studio__grid { display: block; }
     .studio__aside { position: static; }
     .step[data-step='4'] { display: block !important; }

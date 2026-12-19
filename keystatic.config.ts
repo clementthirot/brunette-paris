@@ -1070,7 +1070,7 @@ export default config({
             texte: para('Description courte'),
             forme: fields.select({
               label: 'Silhouette d’aperçu',
-              description: 'Dessin utilisé dans l’aperçu interactif.',
+              description: 'Dessin des cartes de choix. L’aperçu 3D existe pour Porte-clés, Couverture de vinyle et Protège-menu ; les autres formes s’affichent en porte-clés.',
               options: [
                 { label: 'Porte-clés', value: 'porte-cles' },
                 { label: 'Porte-cartes', value: 'porte-cartes' },
@@ -1080,6 +1080,7 @@ export default config({
                 { label: 'Trousse de voyage', value: 'trousse' },
                 { label: 'Étiquette de bagage', value: 'etiquette' },
                 { label: 'Sous-main / set de table', value: 'sous-main' },
+                { label: 'Protège-menu', value: 'menu' },
               ],
               defaultValue: 'porte-cles',
             }),

@@ -84,6 +84,13 @@ export const SHAPES: Record<string, Shape> = {
     stitch: inset(70, 85, 240, 240, 4),
     mark: { x: 125, y: 170, w: 130, h: 70 },
   },
+  menu: {
+    // Protège-menu ouvert, debout, vu de face (deux plats en V)
+    body: 'M90,128 L200,100 L200,322 L90,300 Z M200,100 L310,128 L310,300 L200,322 Z',
+    extra: `<line x1="200" y1="100" x2="200" y2="322" stroke="#000" stroke-opacity=".35" stroke-width="3"/>`,
+    stitch: 'M100,136 L192,113 L192,310 L100,292 Z M208,113 L300,136 L300,292 L208,310 Z',
+    mark: { x: 215, y: 170, w: 80, h: 50 },
+  },
 };
 
 export const shapeOf = (key: string | null | undefined): Shape => SHAPES[key ?? ''] ?? SHAPES['porte-cles'];

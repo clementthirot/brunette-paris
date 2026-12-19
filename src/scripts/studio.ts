@@ -1,10 +1,9 @@
 import { gsap, reducedMotion } from './motion';
-import { playHotStamp } from './hotstamp';
-import { shapeOf } from './studio-shapes';
+import type { Look } from './studio3d';
 
 /**
  * Studio cadeaux : logique du configurateur.
- *  - met à jour l'aperçu (silhouette, cuir, fil, logo marqué) et l'estimation à chaque choix ;
+ *  - met à jour l'aperçu 3D (pièce, cuir, fil, logo marqué dans le cuir) et l'estimation à chaque choix ;
  *  - garde la composition dans l'adresse de la page (lien partageable, sans le logo) ;
  *  - envoie le brief au service de formulaire (Réglages globaux › Adresse d'envoi du formulaire)
  *    ou, à défaut, ouvre la messagerie avec le brief rédigé.
@@ -44,12 +43,7 @@ export function initStudio() {
   const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
   const form = $<HTMLFormElement>('[data-studio-form]');
   const stage = $('[data-stage]');
-  const mark = $('[data-mark]');
-  const body = $<SVGPathElement>('[data-shape-body]');
-  const clip = $<SVGPathElement>('[data-shape-clip]');
-  const stitch = $<SVGPathElement>('[data-shape-stitch]');
-  const under = $<SVGGElement>('[data-shape-under]');
-  const extra = $<SVGGElement>('[data-shape-extra]');
+  const host3d = $('[data-stage3d]');
   const qtyRange = $<HTMLInputElement>('[data-qty-range]');
   const qtyInput = $<HTMLInputElement>('[data-qty-input]');
   const dateInput = $<HTMLInputElement>('[data-date-input]');
@@ -64,7 +58,7 @@ export function initStudio() {
   const prev = $<HTMLButtonElement>('[data-prev]');
   const next = $<HTMLButtonElement>('[data-next]');
 
-  let logoUrl = '';
+  let logoMask: HTMLCanvasElement | null = null;
   let logoName = '';
   let current = 0;
   let touched = false; // l'adresse n'est réécrite qu'après un premier choix
@@ -108,53 +102,51 @@ export function initStudio() {
   // -------------------------------------------------------------------------
   // Aperçu
   // -------------------------------------------------------------------------
-  let lastForme = '';
-  function renderStage(animateShape = false) {
+  type Viewer = { update(look: Look, restamp?: boolean): void; stamp(): void };
+  let viewer: Viewer | null = null;
+  let pendingStamp = false;
+  function look(): Look {
     const { piece, cuir, fil, marquage, texte } = state();
-    const shape = shapeOf(piece.forme);
-    stage.style.setProperty('--leather', cuir.couleur);
-    stage.style.setProperty('--thread', fil?.couleur || `color-mix(in srgb, ${cuir.couleur} 70%, #000)`);
-    const render = marquage?.rendu ?? 'sec';
-    const key = `${piece.forme}|${render === 'rivet'}`;
-    if (key !== lastForme) {
-      lastForme = key;
-      body.setAttribute('d', shape.body);
-      clip.setAttribute('d', shape.body);
-      stitch.setAttribute('d', shape.stitch);
-      under.innerHTML = shape.under ?? '';
-      extra.innerHTML = shape.extra ?? '';
-      let { x, y, w, h } = shape.mark;
-      if (render === 'rivet') {
-        // Le rivet est rond : zone carrée centrée.
-        const side = Math.min(w, h);
-        x += (w - side) / 2;
-        y += (h - side) / 2;
-        w = h = side;
-      }
-      Object.assign(mark.style, { left: `${x / 4}%`, top: `${y / 4}%`, width: `${w / 4}%`, height: `${h / 4}%` });
-      if (animateShape && !reducedMotion()) {
-        gsap.fromTo(stage.querySelector('svg'), { opacity: 0.3, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', transformOrigin: '50% 50%' });
-      }
-    }
-    mark.dataset.render = marquage?.rendu ?? 'sec';
-    if (logoUrl) {
-      mark.dataset.kind = 'logo';
-      mark.style.setProperty('--logo', `url("${logoUrl}")`);
-    } else {
-      mark.dataset.kind = 'text';
-      const t = texte || 'VOTRE LOGO';
-      mark.style.setProperty('--txt', JSON.stringify(t));
-      // Taille du texte ajustée à la zone de marquage.
-      const box = mark.getBoundingClientRect();
-      const fs = Math.min(box.height * 0.5, (box.width / Math.max(t.length, 4)) * 1.75);
-      mark.style.setProperty('--mark-fs', `${Math.max(fs, 8)}px`);
-    }
+    return {
+      forme: piece.forme,
+      leather: cuir.couleur,
+      thread: fil?.couleur || '',
+      marking: marquage?.rendu ?? 'sec',
+      text: texte || 'LOGO',
+      logo: logoMask,
+    };
+  }
+  function renderStage(restamp = false) {
+    const { piece, cuir, marquage } = state();
+    if (viewer) viewer.update(look(), restamp);
+    else if (restamp) pendingStamp = true;
     $('[data-stage-caption]').textContent = `${piece.nom} · ${cuir.nom} · ${marquage?.nom ?? ''}`;
-    $('[data-stage-title]').textContent = `${piece.nom}, cuir ${cuir.nom}, ${marquage?.nom ?? ''}`;
+    stage.setAttribute('aria-label', `Aperçu 3D : ${piece.nom}, cuir ${cuir.nom}, ${marquage?.nom ?? ''}`);
+    const poster = root.querySelector<HTMLElement>(`[data-poster="${CSS.escape(piece.forme)}"]`);
+    root.querySelectorAll<HTMLElement>('[data-poster]').forEach((el) => (el.hidden = el !== poster));
   }
 
   function stamp() {
-    playHotStamp(mark, 1.2, 0.05);
+    if (viewer) viewer.stamp();
+    else pendingStamp = true;
+  }
+
+  /** Charge Three.js et la vue 3D quand l'aperçu approche de l'écran. */
+  function mount3d() {
+    const io = new IntersectionObserver(async (entries) => {
+      if (!entries.some((en) => en.isIntersecting)) return;
+      io.disconnect();
+      try {
+        const { mountStudio3D } = await import('./studio3d');
+        viewer = await mountStudio3D(host3d, host3d.dataset.grain || '/textures/cuir-grain-1024.webp');
+        viewer.update(look(), pendingStamp);
+        stage.classList.add('is-3d');
+      } catch (err) {
+        // Sans WebGL : la silhouette dessinée reste affichée.
+        console.warn('[studio] aperçu 3D indisponible :', err);
+      }
+    }, { rootMargin: '200px' });
+    io.observe(stage);
   }
 
   // -------------------------------------------------------------------------
@@ -305,12 +297,12 @@ export function initStudio() {
       out.width = x1 - x0 + 1;
       out.height = y1 - y0 + 1;
       out.getContext('2d')!.drawImage(c, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
-      logoUrl = out.toDataURL('image/png');
+      logoMask = out;
       logoName = file.name;
       dropText.textContent = file.name;
       drop.classList.add('has-file');
     } catch {
-      logoUrl = '';
+      logoMask = null;
       logoName = '';
       drop.classList.remove('has-file');
     } finally {
@@ -364,11 +356,10 @@ export function initStudio() {
   // -------------------------------------------------------------------------
   // Mise à jour générale
   // -------------------------------------------------------------------------
-  function update(restamp = false, animateShape = false) {
-    renderStage(animateShape);
+  function update(restamp = false) {
+    renderStage(restamp);
     renderEstimate();
     if (touched) writeUrl();
-    if (restamp) stamp();
   }
 
   form.addEventListener('input', () => (touched = true));
@@ -380,16 +371,14 @@ export function initStudio() {
       // Quantité ramenée au minimum de la pièce si elle est en dessous.
       const min = data.pieces[Number(t.value)]?.quantiteMin ?? 1;
       if ((parseInt(qtyInput.value, 10) || 0) < min) { qtyInput.value = String(min); syncRange(); }
-      update(true, true);
+      update(true);
     } else update(t.name === 'marquage' || t.name === 'cuir');
   });
   let textTimer = 0;
   textInput.addEventListener('input', () => {
-    renderStage();
     clearTimeout(textTimer);
-    textTimer = window.setTimeout(() => update(true), 450);
+    textTimer = window.setTimeout(() => update(true), 250);
   });
-  window.addEventListener('resize', () => renderStage());
 
   // -------------------------------------------------------------------------
   // Partager, imprimer, envoyer
@@ -465,12 +454,5 @@ export function initStudio() {
   // -------------------------------------------------------------------------
   go(readUrl(), false);
   update(false);
-  // Premier marquage quand l'aperçu entre à l'écran.
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((en) => en.isIntersecting)) {
-      stamp();
-      io.disconnect();
-    }
-  }, { threshold: 0.5 });
-  io.observe(stage);
+  mount3d();
 }
