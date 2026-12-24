@@ -11,7 +11,10 @@ const { nav } = settings;
 const items = mainNav(settings, offres);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href.split('?')[0];
-const isActive = (href: string) => path === href || path.startsWith(href + '/');
+const matches = (href: string) => path === href || path.startsWith(href + '/');
+// Une seule rubrique active : la plus précise (« Cadeau d'entreprise » l'emporte sur « Professionnels »).
+const active = items.filter((i) => matches(i.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+const isActive = (href: string) => href === active;
 ---
 <header class="site-header" data-header>
   <div class="site-header__inner container">
@@ -167,7 +170,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     line-height: 1;
   }
 
-  @media (min-width: 64em) {
+  @media (min-width: 76em) {
     .burger,
     .mobile-menu {
       display: none !important;

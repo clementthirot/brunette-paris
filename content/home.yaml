@@ -1,31 +1,16 @@
 seo:
-  title: Brunette Paris — Maroquinerie artisanale sur mesure à Paris
-  description: Brunette Paris, maroquinerie artisanale faite main en Île-de-France. Ateliers cuir pour vos séminaires, cadeaux d’entreprise sur mesure et pièces uniques.
+  title: Brunette Paris — Cadeaux d’entreprise en cuir, faits main à Paris
+  description: Cadeaux d’entreprise en cuir à votre logo, ateliers cuir pour vos séminaires, pièces sur mesure pour marques, hôtels et golfs. Fait main en Île-de-France.
 hero:
-  h1: Maroquinerie artisanale, faite main à Paris
-  subtitle: Pièces uniques et ateliers sur mesure pour les entreprises et les particuliers, coupés et cousus à la main par Armonie.
+  h1: Maroquinerie artisanale au nom de votre entreprise
+  subtitle: Cadeaux marqués à votre logo, ateliers cuir pour vos séminaires, pièces sur mesure pour votre marque ou votre établissement. Tout est coupé et cousu à la main par Armonie.
+  boutonDevis: Demander un devis
+  boutonStudio: Voir mon logo sur le cuir
   photo:
     alt: L’établi de l’atelier Brunette Paris, cuirs et outils à portée de main
     image: /src/assets/images/accueil/hero-etabli-atelier.jpg
     position: 50% 60%
     placeholder: Plein cadre, mains travaillant le cuir à l’établi (photo ou vidéo)
-entree:
-  entreprises:
-    title: Pour les entreprises
-    text: Un atelier cuir au cœur de vos séminaires, des cadeaux qui portent votre nom, des pièces dessinées pour votre marque ou votre établissement.
-    button: Découvrir nos offres
-    photo:
-      alt: Série de porte-cartes en cuir bleu, fabriqués à l’atelier
-      image: /src/assets/images/accueil/entree-entreprises-serie-porte-cartes.jpg
-      placeholder: Atelier de personnalisation en événement, invités autour du poste de travail
-  particuliers:
-    title: Pour vous
-    text: Des pièces uniques ou en très petites séries, pensées puis cousues à la main, faites pour durer et se patiner.
-    button: Voir les créations
-    photo:
-      alt: Sac à main en cuir fauve et noir, fait main à l’atelier
-      image: /src/assets/images/accueil/entree-particuliers-sac-fauve.jpg
-      placeholder: Sac en cuir fini, lumière naturelle, fond d’atelier
 manifeste:
   phrase: Chaque pièce porte la trace de la main qui l’a façonnée.
   chiffres:
@@ -70,5 +55,10 @@ savoirFaire:
         image: /src/assets/images/accueil/etape-4-marquage-dore.jpg
         position: 40% 50%
         placeholder: Macro marquage à chaud du logo dans le cuir
+particuliers:
+  title: Vous êtes un particulier ?
+  text: L’atelier crée aussi des pièces uniques et du sur-mesure pour vous.
+  creations: Voir les créations
+  surMesure: Demander un sur-mesure
 references:
   label: Ils nous ont fait confiance

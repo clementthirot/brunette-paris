@@ -7,15 +7,16 @@ Keystatic › Réglages globaux › Navigation / Pied de page.
 
 Depuis décembre 2026, le site est segmenté par public : **Professionnels** et **Particuliers**.
 Les pages Journal, Réalisations et Kit d'échantillons ont été retirées.
+L'accueil et le menu s'adressent d'abord aux entreprises ; la seule 3D du site est le simulateur `/entreprises/studio-cadeaux`.
 
 ```
-/                                   Accueil (double entrée pro / particuliers)
+/                                   Accueil pro (offres, simulateur de logo, occasions ; bandeau particuliers en bas de page)
 │
 ├── PROFESSIONNELS ▾
 │   ├── /entreprises                    Page d'accueil pro (arguments, offres, méthode, FAQ pro)
 │   ├── /entreprises/<offre>            Offres (Événements, Sur-mesure marques, Hôtellerie-golf)
-│   ├── /entreprises/studio-cadeaux     Configurateur de cadeaux d'entreprise
-│   └── /entreprises/cadeaux/<occasion> Idées par occasion (hors menu, liées depuis le studio)
+│   ├── /entreprises/studio-cadeaux     Simulateur de logo sur cuir, en 3D (aussi en accès direct dans le menu)
+│   └── /entreprises/cadeaux/<occasion> Idées par occasion (hors menu, liées depuis l'accueil et le studio)
 │
 ├── PARTICULIERS ▾
 │   ├── /creations                      Galerie filtrable
@@ -39,7 +40,7 @@ Les pages Journal, Réalisations et Kit d'échantillons ont été retirées.
 
 ## Parcours
 
-- **Acheteur pro** : Accueil › Professionnels › offre ou studio cadeaux › devis (`/contact?profil=entreprise`).
+- **Acheteur pro** : Accueil › offre ou simulateur de logo › devis (`/contact?profil=entreprise`).
 - **Particulier** : Accueil › Particuliers › Créations › fiche pièce › « Demander cette pièce » ; ou Créations › Sur-mesure › devis (`?profil=particulier`).
 - **Après achat** : fiche pièce › Entretien › réparation.
 - **Référencement** : la FAQ et la page Entretien captent les recherches longues (« entretenir sac cuir », « sac cuir sur mesure Paris »…).

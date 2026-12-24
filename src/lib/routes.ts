@@ -28,7 +28,7 @@ export const ROUTES = {
 export interface NavLink { label: string; href: string }
 export interface NavItem extends NavLink { children?: NavLink[] }
 
-/** Menu principal, segmenté par public : Professionnels ▾ · Particuliers ▾ · L'atelier ▾ (atelier, collaborations, FAQ) · Contact. */
+/** Menu principal, les entreprises d'abord : Professionnels ▾ · Cadeau d'entreprise · L'atelier ▾ (atelier, collaborations, FAQ) · Particuliers ▾ · Contact. */
 export function mainNav(settings: Settings, offres: Offre[]): NavItem[] {
   const { nav } = settings;
   return [
@@ -38,7 +38,16 @@ export function mainNav(settings: Settings, offres: Offre[]): NavItem[] {
       children: [
         { label: nav.entreprisesHub, href: ROUTES.entreprises },
         ...offres.map((o) => ({ label: o.title, href: offreUrl(o.slug) })),
-        { label: nav.studio, href: ROUTES.studio },
+      ],
+    },
+    { label: nav.studio, href: ROUTES.studio },
+    {
+      label: nav.atelier,
+      href: ROUTES.atelier,
+      children: [
+        { label: nav.atelier, href: ROUTES.atelier },
+        { label: nav.collaborations, href: ROUTES.collaborations },
+        { label: nav.faq, href: ROUTES.faq },
       ],
     },
     {
@@ -48,15 +57,6 @@ export function mainNav(settings: Settings, offres: Offre[]): NavItem[] {
         { label: nav.toutesCreations, href: ROUTES.creations },
         { label: nav.surMesure, href: ROUTES.surMesure },
         { label: nav.entretien, href: ROUTES.entretien },
-      ],
-    },
-    {
-      label: nav.atelier,
-      href: ROUTES.atelier,
-      children: [
-        { label: nav.atelier, href: ROUTES.atelier },
-        { label: nav.collaborations, href: ROUTES.collaborations },
-        { label: nav.faq, href: ROUTES.faq },
       ],
     },
     { label: nav.contact, href: ROUTES.contact },
@@ -76,20 +76,20 @@ export function footerNav(settings: Settings, offres: Offre[]): { title: string;
       ],
     },
     {
-      title: footer.particuliersTitle,
-      links: [
-        { label: nav.creations, href: ROUTES.creations },
-        { label: nav.surMesure, href: ROUTES.surMesure },
-        { label: nav.entretien, href: ROUTES.entretien },
-      ],
-    },
-    {
       title: footer.maisonTitle,
       links: [
         { label: nav.atelier, href: ROUTES.atelier },
         { label: nav.collaborations, href: ROUTES.collaborations },
         { label: nav.faq, href: ROUTES.faq },
         { label: nav.contact, href: ROUTES.contact },
+      ],
+    },
+    {
+      title: footer.particuliersTitle,
+      links: [
+        { label: nav.creations, href: ROUTES.creations },
+        { label: nav.surMesure, href: ROUTES.surMesure },
+        { label: nav.entretien, href: ROUTES.entretien },
       ],
     },
   ];

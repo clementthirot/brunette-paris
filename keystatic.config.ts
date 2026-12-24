@@ -588,6 +588,8 @@ export default config({
           {
             h1: txt('Titre H1'),
             subtitle: para('Sous-titre'),
+            boutonDevis: txt('Bouton principal (demande de devis)'),
+            boutonStudio: txt('Bouton secondaire (simulateur de logo)'),
             photo: photo('Photo de fond (mains travaillant le cuir)', 'accueil'),
             video: fields.file({
               label: 'Vidéo de fond (optionnelle, .mp4)',
@@ -597,23 +599,6 @@ export default config({
             }),
           },
           { label: '1. Hero' }
-        ),
-        entree: fields.object(
-          {
-            entreprises: fields.object({
-              title: txt('Titre'),
-              text: para('Texte'),
-              button: txt('Bouton'),
-              photo: photo('Photo', 'accueil'),
-            }, { label: 'Bloc « Pour les entreprises »' }),
-            particuliers: fields.object({
-              title: txt('Titre'),
-              text: para('Texte'),
-              button: txt('Bouton'),
-              photo: photo('Photo', 'accueil'),
-            }, { label: 'Bloc « Pour vous »' }),
-          },
-          { label: '2. Double entrée' }
         ),
         manifeste: fields.object(
           {
@@ -630,7 +615,7 @@ export default config({
               }
             ),
           },
-          { label: '3. Manifeste' }
+          { label: '4. Manifeste' }
         ),
         offres: fields.object(
           {
@@ -640,7 +625,7 @@ export default config({
               itemLabel: (p) => p.value ?? 'Offre',
             }),
           },
-          { label: '4. Offres professionnelles' }
+          { label: '2. Offres professionnelles (suivies du simulateur de logo et des idées par occasion)' }
         ),
         savoirFaire: fields.object(
           {
@@ -655,6 +640,10 @@ export default config({
             ),
           },
           { label: '5. Savoir-faire' }
+        ),
+        particuliers: fields.object(
+          { title: txt('Titre'), text: para('Texte'), creations: txt('Lien vers les créations'), surMesure: txt('Lien vers le sur-mesure') },
+          { label: '7. Bandeau « particuliers » (bas de page)' }
         ),
         references: fields.object(
           { label: txt('Libellé du bandeau (lecteur d’écran)') },
