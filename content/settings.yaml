@@ -27,7 +27,7 @@ nav:
   home: Accueil
   skip: Aller au contenu
 footer:
-  tagline: Maroquinerie artisanale, faite main en Île-de-France
+  tagline: Cadeaux d’entreprise et maroquinerie artisanale, faits main en Île-de-France
   legalLabel: Mentions légales
   confidentialiteLabel: Confidentialité
   cgvLabel: Conditions générales de vente
@@ -54,7 +54,6 @@ labels:
   close: Fermer
   previous: Précédent
   next: Suivant
-  viewer3d: Vue 3D de la pièce, faites glisser pour la tourner
 notFound:
   seoTitle: Page introuvable | Brunette Paris
   phrase: Cette page s'est égarée à l'atelier.

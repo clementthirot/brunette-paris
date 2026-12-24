@@ -198,22 +198,6 @@ export default config({
           label: 'Photos (la 1re est la photo principale, la 2e apparaît au survol)',
           itemLabel: (p) => p.fields.alt.value || p.fields.placeholder.value || 'Photo',
         }),
-        model3d: fields.file({
-          label: 'Modèle 3D (fichier .glb, optionnel)',
-          directory: 'public/models',
-          publicPath: '/models/',
-          validation: { isRequired: false },
-        }),
-        placeholderShape: fields.select({
-          label: 'Forme provisoire 3D (utilisée tant qu’aucun fichier .glb n’est fourni)',
-          options: [
-            { label: 'Pochette / maroquinerie plate', value: 'cube' },
-            { label: 'Porte-clés / médaillon', value: 'sphere' },
-            { label: 'Ceinture roulée', value: 'torus' },
-            { label: 'Étui allongé', value: 'capsule' },
-          ],
-          defaultValue: 'cube',
-        }),
       },
     }),
 
@@ -340,13 +324,6 @@ export default config({
           },
           { label: 'Présentation de l’artisan' }
         ),
-        objet3d: fields.object(
-          {
-            title: txt('Titre de la section 3D'),
-            text: para('Texte à côté du modèle 3D'),
-          },
-          { label: 'Pièce en 3D (texte affiché avec le modèle 3D ci-dessous)' }
-        ),
         accroche: para('Accroche (sous le titre)'),
         resume: para('Résumé (carte de la liste et meta description, 155 caractères environ)'),
         cover: photo('Photo principale', 'collaborations', 'Pièce emblématique de la collaboration, cuir et métal réunis'),
@@ -380,12 +357,6 @@ export default config({
         galerie: fields.array(photo('Photo', 'collaborations'), {
           label: 'Galerie (coulisses, détails)',
           itemLabel: (p) => p.fields.alt.value || p.fields.placeholder.value || 'Photo',
-        }),
-        model3d: fields.file({
-          label: 'Modèle 3D (fichier .glb, optionnel)',
-          directory: 'public/models/collaborations',
-          publicPath: '/models/collaborations/',
-          validation: { isRequired: false },
         }),
         cta: pageCta(),
       },
@@ -563,7 +534,6 @@ export default config({
             close: txt('Bouton : Fermer'),
             previous: txt('Bouton : Précédent'),
             next: txt('Bouton : Suivant'),
-            viewer3d: txt('Visionneuse 3D (lecteur d’écran)'),
           },
           { label: 'Libellés communs' }
         ),
@@ -618,6 +588,8 @@ export default config({
           {
             h1: txt('Titre H1'),
             subtitle: para('Sous-titre'),
+            boutonDevis: txt('Bouton principal (demande de devis)'),
+            boutonStudio: txt('Bouton secondaire (simulateur de logo)'),
             photo: photo('Photo de fond (mains travaillant le cuir)', 'accueil'),
             video: fields.file({
               label: 'Vidéo de fond (optionnelle, .mp4)',
@@ -627,23 +599,6 @@ export default config({
             }),
           },
           { label: '1. Hero' }
-        ),
-        entree: fields.object(
-          {
-            entreprises: fields.object({
-              title: txt('Titre'),
-              text: para('Texte'),
-              button: txt('Bouton'),
-              photo: photo('Photo', 'accueil'),
-            }, { label: 'Bloc « Pour les entreprises »' }),
-            particuliers: fields.object({
-              title: txt('Titre'),
-              text: para('Texte'),
-              button: txt('Bouton'),
-              photo: photo('Photo', 'accueil'),
-            }, { label: 'Bloc « Pour vous »' }),
-          },
-          { label: '2. Double entrée' }
         ),
         manifeste: fields.object(
           {
@@ -660,7 +615,7 @@ export default config({
               }
             ),
           },
-          { label: '3. Manifeste' }
+          { label: '4. Manifeste' }
         ),
         offres: fields.object(
           {
@@ -670,19 +625,7 @@ export default config({
               itemLabel: (p) => p.value ?? 'Offre',
             }),
           },
-          { label: '4. Offres professionnelles' }
-        ),
-        vedette: fields.object(
-          {
-            title: txt('Titre H2'),
-            pieces: fields.array(fields.relationship({ label: 'Pièce', collection: 'pieces' }), {
-              label: 'Pièces en vignettes (4) — la première est affichée au chargement',
-              itemLabel: (p) => p.value ?? 'Pièce',
-              validation: { length: { max: 4 } },
-            }),
-            button: txt('Bouton'),
-          },
-          { label: '5. Pièces en vedette' }
+          { label: '2. Offres professionnelles (suivies du simulateur de logo et des idées par occasion)' }
         ),
         savoirFaire: fields.object(
           {
@@ -696,11 +639,15 @@ export default config({
               { label: 'Étapes (4)', itemLabel: (p) => p.fields.title.value || 'Étape' }
             ),
           },
-          { label: '6. Savoir-faire' }
+          { label: '5. Savoir-faire' }
+        ),
+        particuliers: fields.object(
+          { title: txt('Titre'), text: para('Texte'), creations: txt('Lien vers les créations'), surMesure: txt('Lien vers le sur-mesure') },
+          { label: '7. Bandeau « particuliers » (bas de page)' }
         ),
         references: fields.object(
           { label: txt('Libellé du bandeau (lecteur d’écran)') },
-          { label: '7. Références (les logos se gèrent dans « Références clients »)' }
+          { label: '6. Références (les logos se gèrent dans « Références clients »)' }
         ),
       },
     }),
@@ -741,8 +688,6 @@ export default config({
             leatherPrefix: txt('Préfixe du cuir (ex. « Cuir de »)'),
             dimensions: txt('Libellé : Dimensions'),
             price: txt('Libellé : Prix'),
-            tab3d: txt('Onglet : 3D'),
-            tabPhotos: txt('Onglet : Photos'),
             buy: txt('Bouton si lien de paiement : Acquérir cette pièce'),
             ask: txt('Bouton sinon : Demander cette pièce'),
             entretienTitle: txt('Bloc repliable : titre'),
@@ -901,7 +846,6 @@ export default config({
             savoirFaire: txt('Titre : Les deux savoir-faire'),
             pieces: txt('Titre : Les pièces'),
             galerie: txt('Titre : Galerie'),
-            objet3d: txt('Surtitre de la section 3D (ex. « La pièce en 3D »)'),
             site: txt('Lien : Site de l’artisan'),
             autres: txt('Titre : Autres collaborations'),
           },

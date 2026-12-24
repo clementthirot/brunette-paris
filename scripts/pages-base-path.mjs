@@ -2,7 +2,7 @@
 //
 // Sur GitHub Pages, le site est servi sous un sous-chemin (https://<compte>.github.io/brunette-paris/).
 // Astro préfixe déjà ses propres fichiers (/_astro/…, sitemap), mais pas les liens écrits en dur dans
-// le code ou dans les contenus Keystatic (« /contact », « /models/x.glb », « /og-image.jpg »…), ni les URL
+// le code ou dans les contenus Keystatic (« /contact », « /textures/x.webp », « /og-image.jpg »…), ni les URL
 // absolues construites avec new URL('/chemin', site), qui perdent le sous-chemin.
 // Plutôt que de toucher à chaque lien (et de risquer le build Vercel, servi à la racine), ce script
 // réécrit le dossier dist/ une fois généré :

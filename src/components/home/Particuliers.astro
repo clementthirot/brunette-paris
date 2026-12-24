@@ -1,0 +1,25 @@
+---
+/** Bandeau discret vers l'offre particuliers, en bas de l'accueil (l'accueil s'adresse d'abord aux entreprises). */
+import { ROUTES } from '../../lib/routes';
+interface Props { title: string; text: string; creations: string; surMesure: string }
+const { title, text, creations, surMesure } = Astro.props;
+---
+<section class="perso bg-light">
+  <div class="container perso__inner" data-reveal>
+    <div>
+      <h2 class="perso__title">{title}</h2>
+      <p class="perso__text">{text}</p>
+    </div>
+    <div class="perso__links">
+      <a href={ROUTES.creations} class="link-underline">{creations}</a>
+      <a href={ROUTES.surMesure} class="link-underline">{surMesure}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .perso { border-top: 1px solid var(--ink-200); padding-block: var(--space-7); }
+  .perso__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-8); }
+  .perso__title { font-size: var(--text-xl); }
+  .perso__text { margin-top: var(--space-2); color: var(--fg-on-light-muted); }
+  .perso__links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+</style>

@@ -1,12 +1,11 @@
 ---
 /**
- * Fiche collaboration (/collaborations/<slug>) : hero, introduction, pièce en 3D (si un .glb est fourni),
+ * Fiche collaboration (/collaborations/<slug>) : hero, introduction,
  * les deux savoir-faire (Brunette Paris × artisan), présentation de l'artisan (portrait, logo),
  * chapitres texte + photo en alternance, pièces, galerie, autres collaborations, CTA.
  */
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/ui/Photo.astro';
-import Viewer3D from '../../components/ui/Viewer3D.astro';
 import PageHero from '../../components/page/PageHero.astro';
 import PageCta from '../../components/page/PageCta.astro';
 import CollaborationCard from '../../components/cards/CollaborationCard.astro';
@@ -58,19 +57,6 @@ const ld = {
       <div class="container container--narrow cd-intro__inner">
         <h2 data-reveal>{item.intro.h2}</h2>
         {paragraphs(item.intro.text).map((p) => <p data-reveal>{p}</p>)}
-      </div>
-    </section>
-  )}
-
-  {item.model3d && (
-    <section class="cd-3d bg-dark section">
-      <div class="container cd-3d__grid">
-        <div class="cd-3d__viewer"><Viewer3D model={item.model3d} /></div>
-        <div class="cd-3d__text" data-reveal>
-          <p class="eyebrow">{page.labels.objet3d}</p>
-          <h2>{item.objet3d.title || item.title}</h2>
-          {paragraphs(item.objet3d.text).map((p) => <p>{p}</p>)}
-        </div>
       </div>
     </section>
   )}
@@ -200,13 +186,6 @@ const ld = {
   .cd-chap__text { display: grid; gap: var(--space-4); max-width: 46ch; }
   .cd-chap__text p { color: var(--fg-on-light-muted); font-size: var(--text-lg); }
   .cd-chap__num { font-size: var(--text-3xl); color: var(--accent-on-light); line-height: 1; }
-
-  .cd-3d__grid { display: grid; gap: var(--space-6); align-items: center; }
-  @media (min-width: 52rem) { .cd-3d__grid { grid-template-columns: 1.3fr 1fr; gap: var(--space-9); } }
-  .cd-3d__viewer { width: 100%; max-width: 44rem; justify-self: center; }
-  .cd-3d__text { display: grid; gap: var(--space-4); max-width: 44ch; }
-  .cd-3d__text .eyebrow { color: var(--sable-500); }
-  .cd-3d__text p:not(.eyebrow) { color: var(--fg-on-dark-muted); font-size: var(--text-lg); }
 
   .cd-meet__grid { display: grid; gap: var(--space-6); align-items: center; }
   @media (min-width: 52rem) { .cd-meet__grid { grid-template-columns: 1fr 1.1fr; gap: var(--space-9); } }

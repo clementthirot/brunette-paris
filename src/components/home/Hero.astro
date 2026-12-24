@@ -3,9 +3,10 @@
 import { Image } from 'astro:assets';
 import HotStampLogo from '../ui/HotStampLogo.astro';
 import { resolveAsset, shareImage } from '../../lib/images';
+import { ROUTES } from '../../lib/routes';
 import type { Photo } from '../../lib/content';
-interface Props { h1: string; subtitle: string; photo: Photo; video?: string | null; scrollLabel: string }
-const { h1, subtitle, photo, video, scrollLabel } = Astro.props;
+interface Props { h1: string; subtitle: string; photo: Photo; video?: string | null; scrollLabel: string; boutonDevis: string; boutonStudio: string }
+const { h1, subtitle, photo, video, scrollLabel, boutonDevis, boutonStudio } = Astro.props;
 // Photo de src/assets : optimisée par Astro ; poster de la vidéo en JPG généré.
 const asset = resolveAsset(photo.image);
 const widths = asset ? [800, 1280, 1600, 2000, 2560].filter((w) => w < asset.width).concat(asset.width) : [];
@@ -31,8 +32,12 @@ const position = photo.position?.trim() || undefined;
     <HotStampLogo class="hero__logo" />
     <h1 class="hero__title">{h1}</h1>
     <p class="hero__subtitle">{subtitle}</p>
+    <div class="hero__actions">
+      <a href={ROUTES.contactPro} class="btn">{boutonDevis}</a>
+      <a href={ROUTES.studio} class="btn btn--ghost">{boutonStudio}</a>
+    </div>
   </div>
-  <a href="#double-entree" class="hero__scroll" aria-label={scrollLabel}><span></span></a>
+  <a href="#offres" class="hero__scroll" aria-label={scrollLabel}><span></span></a>
 </section>
 
 <style>
@@ -102,8 +107,9 @@ const position = photo.position?.trim() || undefined;
     gap: var(--space-5);
   }
   .hero__content :global(.hero__logo) { width: min(78vw, 30rem); margin-bottom: var(--space-5); }
-  .hero__title { font-size: var(--text-display); max-width: 16ch; }
-  .hero__subtitle { max-width: 38ch; color: var(--fg-on-dark-muted); font-size: var(--text-lg); }
+  .hero__title { font-size: var(--text-display); max-width: 18ch; }
+  .hero__subtitle { max-width: 52ch; color: var(--fg-on-dark); font-size: var(--text-lg); }
+  .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); margin-top: var(--space-3); }
   /* Indicateur de scroll : fine ligne sable qui descend en boucle */
   .hero__scroll {
     position: absolute;
@@ -124,6 +130,12 @@ const position = photo.position?.trim() || undefined;
   @keyframes scroll-line {
     0% { transform: translateY(-100%); }
     60%, 100% { transform: translateY(100%); }
+  }
+  /* Écrans peu hauts : le contenu et ses boutons passent avant l'indicateur de défilement */
+  @media (max-height: 60em) {
+    .hero { padding-bottom: var(--space-7); }
+    .hero__content :global(.hero__logo) { width: min(60vw, 20rem); margin-bottom: var(--space-3); }
+    .hero__scroll { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero__ph-light { animation: none; }

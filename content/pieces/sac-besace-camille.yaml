@@ -13,5 +13,3 @@ photos:
     placeholder: Besace Camille, cuir de vache naturel, face, fond neutre (4:5)
   - alt: Sac besace Camille, détail
     placeholder: Gros plan couture sellier et fermoir de la besace
-placeholderShape: cube
-model3d: /models/sac-besace-camille/model3d.glb
