@@ -18,14 +18,6 @@ intro:
     De cette rencontre naissent des pièces au design unique, où chaque élément métallique trouve sa place dans le cuir avec la même exigence que la couture qui l’entoure.
 
     [À CONFIRMER : date de la collaboration et histoire de la rencontre entre les deux ateliers.]
-objet3d:
-  title: Le sac de la collaboration
-  text: |-
-    Premier fruit de la rencontre entre les deux ateliers, ce sac réunit le cuir de Brunette Paris et le métal façonné par Metal Nature.
-
-    Faites-le tourner pour en découvrir chaque face, la ligne du cuir et la place que le métal y prend.
-
-    [À CONFIRMER : nom du sac, cuir et alliage utilisés, dimensions.]
 savoirFaire:
   brunette:
     title: La maroquinerie Brunette Paris
@@ -66,7 +58,6 @@ galerie:
     placeholder: Armonie au travail sur le sac de la collaboration
   - alt: Les deux matières réunies
     placeholder: Cuir et métal côte à côte, avant l’assemblage
-model3d: /models/collaborations/sac-metal-nature.glb
 cta:
   title: Une pièce cuir et métal pour vous
   text: Les pièces de la collaboration se découvrent sur rendez-vous. Écrivez-nous pour en savoir plus ou imaginer une pièce sur mesure.

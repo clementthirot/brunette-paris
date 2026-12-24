@@ -57,7 +57,6 @@ Toutes les meta descriptions font désormais entre 119 et 154 caractères, et co
 
 ### Collaborations (Metal Nature)
 - [ ] Date et histoire de la rencontre entre Brunette Paris et Metal Nature.
-- [ ] Sac de la collaboration (modèle 3D) : nom, cuir et alliage utilisés, dimensions.
 - [ ] Textes sur Michel Valade repris de metal-nature.com : relecture par Michel (portrait, logo et photo d’atelier viennent aussi de son site).
 - [ ] Photos du sac, des détails cuir/métal et d’Armonie au travail (3 cadres « Photo à venir » restants + photo principale).
 - [ ] Les pièces se découvrent-elles bien « sur rendez-vous » (texte du bouton de fin de page) ?

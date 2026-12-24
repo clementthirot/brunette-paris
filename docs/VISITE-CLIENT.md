@@ -3,7 +3,7 @@
 Checklist consolidée à partir des PR #1 à #6 (état de la branche d'intégration du 21/11/2026).
 Le site est complet : une fois cette liste cochée, il ne reste qu'à déposer les fichiers dans Keystatic (`/keystatic`) et à retirer les marqueurs.
 
-**Ordre conseillé pendant la visite** : 1) les décisions qui bloquent la mise en ligne (section A), 2) les chiffres (B), 3) le tour de l'atelier pour les photos (C) et les pièces à scanner en 3D (D), 4) la relecture des textes (E).
+**Ordre conseillé pendant la visite** : 1) les décisions qui bloquent la mise en ligne (section A), 2) les chiffres (B), 3) le tour de l'atelier pour les photos (C), 4) la relecture des textes (D).
 
 Repères dans le code :
 - `[À CONFIRMER : …]` : fait à valider, visible sur le site tant qu'il n'est pas retiré (liste détaillée dans `docs/copywriting-a-valider.md`).
@@ -220,28 +220,7 @@ Keystatic › Créations. Deux photos par pièce, format 4:5 (la 2e s’affiche 
 - [ ] **sac-besace-camille** : Besace Camille, cuir de vache naturel, face, fond neutre (4:5)
 - [ ] **sac-besace-camille** : Gros plan couture sellier et fermoir de la besace
 
-## D. Modèles 3D attendus (.glb)
-
-La visionneuse 3D des fiches créations affiche un objet provisoire en cuir piqué tant qu'aucun modèle n'est fourni. Un seul modèle réel existe aujourd'hui : `public/models/sac-besace-camille/model3d.glb`.
-
-- [ ] Choisir 2 à 4 pièces phares à scanner (photogrammétrie avec Polycam ou équivalent, ou modélisation). Suggestion : la besace Camille (à remplacer si le modèle actuel est provisoire), la pochette Ondine, le protège-club Birdie, la couverture vinyle Nocturne.
-- [ ] Format : `.glb`, moins de 5 Mo, textures 2048 px maximum, objet centré, échelle réelle.
-- [ ] Dépôt : Keystatic › Créations › la pièce › Modèle 3D. Sinon, choisir la forme provisoire la plus proche (pochette, étui allongé, ceinture roulée, porte-clés).
-
-| Pièce | Forme provisoire | Modèle réel |
-| --- | --- | --- |
-| Besace Camille | pochette | ✅ fourni (à vérifier) |
-| Pochette Ondine (python) | pochette | à fournir |
-| Portefeuille Saint-Germain (crocodile) | pochette | à fournir |
-| Couverture vinyle Nocturne | pochette | à fournir |
-| Étui golf Albatros | étui allongé | à fournir |
-| Protège-club Birdie | étui allongé | à fournir |
-| Ceinture Héritage | ceinture roulée | à fournir |
-| Ceinture Riviera (python) | ceinture roulée | à fournir |
-| Porte-clés Pivoine | porte-clés | à fournir |
-
-
-## E. Textes à relire avec Armonie
+## D. Textes à relire avec Armonie
 
 - [ ] **Récit de l'atelier** (première personne) : parcours avant le cuir, tannage végétal, origine des peaux, provenance du python et du crocodile.
 - [ ] **Les 15 points `[À CONFIRMER]`** listés dans `docs/copywriting-a-valider.md`.
@@ -249,7 +228,7 @@ La visionneuse 3D des fiches créations affiche un objet provisoire en cuir piqu
 - [ ] **Les 4 pages occasion** (fin d'année, séminaire, clients et partenaires, golf) et leurs FAQ marquées TODO.
 - [ ] **Typographie des titres** : la charte ne mentionne que Josefin Sans ; le site utilise Cormorant Garamond pour les grands titres (choix à valider, alternatives prêtes dans `src/styles/tokens.css`).
 
-## F. Comptes et accès à récupérer
+## E. Comptes et accès à récupérer
 
 - [ ] Accès Etsy et Instagram (liens déjà en place), et souhait d'afficher ou non le lien Etsy.
 - [ ] Fiche Google Business Profile (à créer ou réclamer, voir `docs/seo-recommandations.md`).

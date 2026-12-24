@@ -42,14 +42,6 @@ offres:
     - evenements-seminaires
     - sur-mesure
     - hotellerie-restauration-golf
-vedette:
-  title: Sorties de l’atelier
-  pieces:
-    - sac-besace-camille
-    - ceinture-heritage
-    - etui-golf-albatros
-    - porte-cles-pivoine
-  button: Toutes les créations
 savoirFaire:
   title: Du cuir brut à la pièce finie
   etapes:
